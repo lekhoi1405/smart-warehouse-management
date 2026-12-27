@@ -95,8 +95,9 @@ export function getEffectivePermissions(account: UserAccount): {
 
 export function hasPermission(account: UserAccount | null, code: PermissionCode): boolean {
   if (!account) return false;
-  const eff = getEffectivePermissions(account).find((p) => p.code === code);
-  return eff?.granted ?? false;
+  if (account.directRevokes.includes(code)) return false;
+  if (account.directGrants.includes(code)) return true;
+  return account.roles.some((role) => ROLE_PERMISSIONS[role].includes(code));
 }
 
 export function getStockLevel(product: Product): StockLevel {
