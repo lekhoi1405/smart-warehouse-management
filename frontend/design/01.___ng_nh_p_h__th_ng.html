@@ -1,0 +1,305 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đăng nhập hệ thống — Smart Warehouse Management</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="2c1e8901369a53c9===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2563EB',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#1D4ED8',
+        'primary-container': '#DBEAFE',
+        'on-primary-container': '#1E3A8A',
+        'sidebar': '#14233B',
+        'on-sidebar': '#F1F5F9',
+        'sidebar-muted': '#94A3B8',
+        'sidebar-active': '#1E3A5F',
+        'surface': '#F8FAFC',
+        'on-surface': '#1E293B',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#1E293B',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-muted': '#475569',
+        'border': '#E2E8F0',
+        'border-strong': '#CBD5E1',
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#166534',
+        'warning': '#F59E0B',
+        'on-warning': '#1E293B',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#92400E',
+        'danger': '#DC2626',
+        'on-danger': '#FFFFFF',
+        'danger-container': '#FEE2E2',
+        'on-danger-container': '#991B1B',
+        'info': '#0EA5E9',
+        'on-info': '#333333',
+        'info-container': '#E0F2FE',
+        'on-info-container': '#075985',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'headline-sm': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen grid grid-cols-1 lg:grid-cols-12">
+    <!-- Left Visual Section -->
+    <section class="lg:col-span-6 bg-sidebar text-on-sidebar p-8 lg:p-12 flex flex-col justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded bg-primary flex items-center justify-center text-on-primary">
+          <span class="material-symbols-outlined text-[24px]">warehouse</span>
+        </div>
+        <div>
+          <p data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-sidebar">Smart Warehouse</p>
+          <p data-design-text-token="label-md" class="font-label text-label-md text-sidebar-muted">Hệ thống quản lý kho nội bộ</p>
+        </div>
+      </div>
+
+      <div class="my-8 flex flex-col items-center gap-6">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBWxliIm6HoOiKgPMpjHzI-Zm3s-bvAc-gFWGnHweBUTWZ8iy173Q8dHfSlpQ4R941FVEvwV2Wp-SqY3pwmwBRRy5hpLMWeoAvxQF79FQJ3JU8Ah37dJak79YSe0SCaajEsp4DGzVZcRTEHM3-KTgXxViXMQd84X1uux_EIVYQHpi4b_H3C3xM86NsiEC7IYYNyp2H2CdV8nGIP-DJp934LRw1s5TWL6SBomatGeHALQMeaaxrpPZm0jl0KNLOt9JY3" alt="Minh họa vận hành kho hàng thông minh" class="w-full max-w-lg rounded-md border border-sidebar-active object-cover" data-stitch-original-src="eb8db0df65432618===../../images/login_warehouse_visual.jpg">
+        <div class="max-w-lg text-center lg:text-left">
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-sidebar mb-2 text-balance">
+            Kiểm soát tồn kho chính xác, vận hành minh bạch
+          </h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-sidebar-muted text-pretty">
+            Quản lý tập trung chứng từ nhập xuất, kiểm kê định kỳ, cảnh báo tồn kho thấp và phân quyền truy cập theo vai trò nghiệp vụ.
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-sidebar-active text-sidebar-muted">
+        <span data-design-text-token="body-sm" class="font-body text-body-sm">Phiên bản doanh nghiệp • Single-Warehouse WMS</span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm">Bảo mật JWT &amp; RBAC</span>
+      </div>
+    </section>
+
+    <!-- Right Login Form Section -->
+    <main class="lg:col-span-6 bg-surface-card p-8 lg:p-16 flex flex-col justify-center items-center">
+      <div class="w-full max-w-md flex flex-col gap-6">
+        <!-- State Preview Switcher for Prototype Testing -->
+        <div class="p-3 rounded bg-surface border border-border flex flex-col gap-2">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted uppercase">Xem trước trạng thái đăng nhập</span>
+          <div class="flex flex-wrap gap-1.5" id="state-switcher">
+            <button type="button" onclick="setLoginState(&#39;default&#39;)" class="whitespace-nowrap state-btn px-2.5 py-1 rounded text-label-md font-label bg-primary text-on-primary">Mặc định</button>
+            <button type="button" onclick="setLoginState(&#39;invalid&#39;)" class="whitespace-nowrap state-btn px-2.5 py-1 rounded text-label-md font-label bg-surface-card border border-border text-on-surface">Sai mật khẩu</button>
+            <button type="button" onclick="setLoginState(&#39;empty&#39;)" class="whitespace-nowrap state-btn px-2.5 py-1 rounded text-label-md font-label bg-surface-card border border-border text-on-surface">Trường trống</button>
+            <button type="button" onclick="setLoginState(&#39;disabled&#39;)" class="whitespace-nowrap state-btn px-2.5 py-1 rounded text-label-md font-label bg-surface-card border border-border text-on-surface">Tài khoản khóa</button>
+            <button type="button" onclick="setLoginState(&#39;loading&#39;)" class="whitespace-nowrap state-btn px-2.5 py-1 rounded text-label-md font-label bg-surface-card border border-border text-on-surface">Đang xử lý</button>
+          </div>
+        </div>
+
+        <header class="flex flex-col gap-1.5">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Đăng nhập hệ thống</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">
+            Chào mừng bạn đến với Smart Warehouse Management
+          </p>
+        </header>
+
+        <!-- Error / Alert Banner -->
+        <div id="login-alert" class="hidden rounded p-3.5 bg-danger-container border border-danger/30 text-on-danger-container flex items-start gap-2.5" role="alert">
+          <span class="material-symbols-outlined text-[20px] shrink-0 mt-0.5">error</span>
+          <div class="flex flex-col gap-0.5">
+            <span id="login-alert-title" data-design-text-token="label-lg" class="font-label text-label-lg">Đăng nhập thất bại</span>
+            <span id="login-alert-msg" data-design-text-token="body-sm" class="font-body text-body-sm"></span>
+          </div>
+        </div>
+
+        <form id="login-form" class="flex flex-col gap-5" onsubmit="handleLogin(event)" novalidate>
+          <!-- Username -->
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Tên đăng nhập <span class="text-danger">*</span></span>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined text-[18px] text-on-surface-muted absolute left-3 pointer-events-none" aria-hidden="true">person</span>
+              <input id="username" type="text" value="tuan.nm" placeholder="Nhập tên đăng nhập" autocomplete="username" class="w-full pl-9 pr-3.5 py-2.5 rounded border border-border bg-surface-card text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-2 focus:ring-primary/20 focus-visible:ring-2 focus-visible:ring-primary">
+            </div>
+            <span id="username-error" class="hidden font-body text-body-sm text-danger" role="alert">Vui lòng nhập tên đăng nhập</span>
+          </label>
+
+          <!-- Password -->
+          <div class="flex flex-col gap-1.5">
+            <label for="password" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Mật khẩu <span class="text-danger">*</span></label>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined text-[18px] text-on-surface-muted absolute left-3 pointer-events-none" aria-hidden="true">lock</span>
+              <input id="password" type="password" value="••••••••••••" placeholder="Nhập mật khẩu" autocomplete="current-password" class="w-full pl-9 pr-10 py-2.5 rounded border border-border bg-surface-card text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-2 focus:ring-primary/20 focus-visible:ring-2 focus-visible:ring-primary">
+              <button type="button" onclick="togglePassword()" aria-label="Hiện hoặc ẩn mật khẩu" class="whitespace-nowrap absolute right-2.5 text-on-surface-muted hover:text-on-surface p-1 rounded">
+                <span id="eye-icon" class="material-symbols-outlined text-[18px]">visibility</span>
+              </button>
+            </div>
+            <span id="password-error" class="hidden font-body text-body-sm text-danger" role="alert">Vui lòng nhập mật khẩu</span>
+          </div>
+
+          <!-- Remember me -->
+          <div class="flex items-center justify-between">
+            <label class="inline-flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" checked class="w-4 h-4 rounded border-border text-primary focus:ring-primary/30">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Ghi nhớ tên đăng nhập trên thiết bị này</span>
+            </label>
+          </div>
+
+          <!-- Submit Button -->
+          <button id="submit-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="whitespace-nowrap w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 transition-colors duration-state-change disabled:opacity-60 disabled:cursor-not-allowed">
+            <span id="submit-spinner" class="hidden material-symbols-outlined text-[18px] animate-spin">progress_activity</span>
+            <span id="submit-label" data-design-text-token="label-lg" class="font-label text-label-lg">Đăng nhập</span>
+          </button>
+        </form>
+
+        <!-- Quick Role Demo Links -->
+        <div class="pt-5 border-t border-border flex flex-col gap-2.5">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Truy cập nhanh theo vai trò (Demo nguyên mẫu):</span>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <a href="../02-dashboard/TongQuan.html" class="px-3 py-2 rounded border border-border bg-surface hover:border-primary text-center transition-colors">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface block">Quản lý kho</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">WAREHOUSE_MANAGER</span>
+            </a>
+            <a href="../06-stock-documents/QuanLyPhieuNhapXuat.html" class="px-3 py-2 rounded border border-border bg-surface hover:border-primary text-center transition-colors">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface block">Nhân viên kho</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">WAREHOUSE_STAFF</span>
+            </a>
+            <a href="../15-user-accounts/QuanLyTaiKhoan.html" class="px-3 py-2 rounded border border-border bg-surface hover:border-primary text-center transition-colors">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface block">Quản trị viên</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">ADMIN</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    function togglePassword() {
+      const input = document.getElementById('password');
+      const icon = document.getElementById('eye-icon');
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.textContent = 'visibility_off';
+      } else {
+        input.type = 'password';
+        icon.textContent = 'visibility';
+      }
+    }
+
+    function setLoginState(state) {
+      const alertBox = document.getElementById('login-alert');
+      const alertTitle = document.getElementById('login-alert-title');
+      const alertMsg = document.getElementById('login-alert-msg');
+      const userErr = document.getElementById('username-error');
+      const passErr = document.getElementById('password-error');
+      const userInp = document.getElementById('username');
+      const passInp = document.getElementById('password');
+      const btn = document.getElementById('submit-btn');
+      const spinner = document.getElementById('submit-spinner');
+      const label = document.getElementById('submit-label');
+
+      alertBox.classList.add('hidden');
+      userErr.classList.add('hidden');
+      passErr.classList.add('hidden');
+      userInp.classList.remove('border-danger');
+      passInp.classList.remove('border-danger');
+      btn.disabled = false;
+      spinner.classList.add('hidden');
+      label.textContent = 'Đăng nhập';
+
+      if (state === 'default') {
+        userInp.value = 'tuan.nm';
+        passInp.value = '••••••••••••';
+      } else if (state === 'invalid') {
+        alertBox.classList.remove('hidden');
+        alertTitle.textContent = 'Thông tin đăng nhập không chính xác';
+        alertMsg.textContent = 'Tên đăng nhập hoặc mật khẩu không đúng. Vui lòng kiểm tra lại.';
+      } else if (state === 'empty') {
+        userInp.value = '';
+        passInp.value = '';
+        userErr.classList.remove('hidden');
+        passErr.classList.remove('hidden');
+        userInp.classList.add('border-danger');
+        passInp.classList.add('border-danger');
+      } else if (state === 'disabled') {
+        alertBox.classList.remove('hidden');
+        alertTitle.textContent = 'Tài khoản đã bị vô hiệu hóa';
+        alertMsg.textContent = 'Tài khoản này hiện đang ở trạng thái DISABLED. Vui lòng liên hệ Quản trị viên hệ thống.';
+      } else if (state === 'loading') {
+        btn.disabled = true;
+        spinner.classList.remove('hidden');
+        label.textContent = 'Đang xác thực...';
+      }
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const u = document.getElementById('username').value.trim();
+      const p = document.getElementById('password').value.trim();
+      if (!u || !p) {
+        setLoginState('empty');
+        return;
+      }
+      setLoginState('loading');
+      setTimeout(() => {
+        window.location.href = '../02-dashboard/TongQuan.html';
+      }, 400);
+    }
+  </script>
+
+
+</body></html>

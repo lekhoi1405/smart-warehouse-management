@@ -1,0 +1,6 @@
+{
+  "name": "Smart Warehouse Management",
+  "description": "Hệ thống quản lý kho nội bộ — Kiểm soát tồn kho, chứng từ nhập xuất, kiểm kê định kỳ, cảnh báo tồn kho thấp và phân quyền RBAC.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

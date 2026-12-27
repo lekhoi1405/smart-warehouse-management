@@ -1,0 +1,298 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lập / Sửa phiếu kiểm kê — Smart Warehouse Management</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="2c1e8901369a53c9===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2563EB',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#1D4ED8',
+        'primary-container': '#DBEAFE',
+        'on-primary-container': '#1E3A8A',
+        'sidebar': '#14233B',
+        'on-sidebar': '#F1F5F9',
+        'sidebar-muted': '#94A3B8',
+        'sidebar-active': '#1E3A5F',
+        'surface': '#F8FAFC',
+        'on-surface': '#1E293B',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#1E293B',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-muted': '#475569',
+        'border': '#E2E8F0',
+        'border-strong': '#CBD5E1',
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#166534',
+        'warning': '#F59E0B',
+        'on-warning': '#1E293B',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#92400E',
+        'danger': '#DC2626',
+        'on-danger': '#FFFFFF',
+        'danger-container': '#FEE2E2',
+        'on-danger-container': '#991B1B',
+        'info': '#0EA5E9',
+        'on-info': '#333333',
+        'info-container': '#E0F2FE',
+        'on-info-container': '#075985',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'headline-sm': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex">
+    <aside id="app-sidebar" class="w-[250px] shrink-0 bg-sidebar text-on-sidebar min-h-screen flex flex-col justify-between border-r border-sidebar-active hidden lg:flex">
+      <div class="flex flex-col">
+        <div class="h-16 px-5 flex items-center gap-3 border-b border-sidebar-active">
+          <div class="w-8 h-8 rounded bg-primary flex items-center justify-center text-on-primary shrink-0"><span class="material-symbols-outlined text-[20px]">warehouse</span></div>
+          <div><p class="font-label text-label-lg text-on-sidebar">Smart Warehouse</p><p class="font-label text-label-sm text-sidebar-muted">WMS v2.4</p></div>
+        </div>
+        <nav class="p-3 flex flex-col gap-5" aria-label="Điều hướng chính">
+          <div class="flex flex-col gap-1">
+            <span class="px-3 py-1 font-label text-label-sm text-sidebar-muted uppercase">Quản lý kho</span>
+            <a href="../06-stock-documents/QuanLyPhieuNhapXuat.html" class="flex items-center gap-3 px-3 py-2 rounded text-sidebar-muted hover:bg-sidebar-active/60 hover:text-on-sidebar font-label text-label-lg"><span class="material-symbols-outlined text-[20px]">receipt_long</span><span>Chứng từ nhập / xuất</span></a>
+            <a href="../03-inventory/QuanLyTonKho.html" class="flex items-center gap-3 px-3 py-2 rounded text-sidebar-muted hover:bg-sidebar-active/60 hover:text-on-sidebar font-label text-label-lg"><span class="material-symbols-outlined text-[20px]">inventory_2</span><span>Quản lý tồn kho</span></a>
+            <a href="../09-stocktaking/KiemKeKho.html" class="flex items-center gap-3 px-3 py-2 rounded bg-sidebar-active text-on-sidebar font-label text-label-lg"><span class="material-symbols-outlined text-[20px]">fact_check</span><span>Kiểm kê kho</span></a>
+          </div>
+        </nav>
+      </div>
+    </aside>
+
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="h-16 bg-surface-card border-b border-border px-6 flex items-center justify-between gap-4 sticky top-0 z-20">
+        <div class="flex items-center gap-3">
+          <a href="../09-stocktaking/KiemKeKho.html" class="p-2 rounded text-on-surface-muted hover:bg-surface-subtle"><span class="material-symbols-outlined text-[20px]">arrow_back</span></a>
+          <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-body-sm">
+            <a href="../09-stocktaking/KiemKeKho.html" class="text-on-surface-muted hover:text-primary">Kiểm kê kho</a>
+            <span class="text-on-surface-muted">/</span>
+            <span class="font-medium text-on-surface font-mono">KK-2026-0024</span>
+          </nav>
+        </div>
+        <div class="flex items-center gap-3 pl-3 border-l border-border">
+          <div class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-label text-label-md font-semibold">MT</div>
+          <div class="hidden sm:flex flex-col"><span class="font-label text-label-md text-on-surface">Nguyễn Minh Tuấn</span><span class="font-label text-label-sm text-on-surface-muted">Quản lý kho</span></div>
+        </div>
+      </header>
+
+      <main class="p-6 flex flex-col gap-6 max-w-6xl">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h1 class="font-headline text-headline-lg text-on-surface">Lập phiếu kiểm kê kho</h1>
+            <p class="font-body text-body-md text-on-surface-muted">Nhập số lượng thực tế kiểm đếm. Hệ thống tự động tính chênh lệch (Thực tế − Hệ thống).</p>
+          </div>
+        </div>
+
+        <!-- Header Fields -->
+        <section class="bg-surface-card border border-border rounded-md p-5 grid grid-cols-1 md:grid-cols-3 gap-5">
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface">Mã phiếu kiểm kê <span class="text-danger">*</span></span>
+            <input type="text" value="KK-2026-0024" class="px-3 py-2 rounded border border-border font-mono text-body-md focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface">Ngày kiểm kê <span class="text-danger">*</span></span>
+            <input type="text" value="03/12/2026" class="px-3 py-2 rounded border border-border text-body-md tabular-nums focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface">Ghi chú</span>
+            <input type="text" value="Kiểm kê định kỳ đầu tháng 12/2026" class="px-3 py-2 rounded border border-border text-body-md focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+          </label>
+        </section>
+
+        <!-- Review Summary Strip -->
+        <section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-surface-card border border-border rounded-md p-4">
+            <span class="font-label text-label-md text-on-surface-muted">Tổng SP kiểm kê</span>
+            <p id="sum-total" class="font-display text-headline-lg text-on-surface tabular-nums mt-1">3</p>
+          </div>
+          <div class="bg-surface-card border border-border rounded-md p-4">
+            <span class="font-label text-label-md text-on-surface-muted">Khớp số liệu</span>
+            <p id="sum-match" class="font-display text-headline-lg text-on-success-container tabular-nums mt-1">1</p>
+          </div>
+          <div class="bg-surface-card border border-border rounded-md p-4">
+            <span class="font-label text-label-md text-on-surface-muted">Thừa hàng</span>
+            <p id="sum-surplus" class="font-display text-headline-lg text-on-info-container tabular-nums mt-1">1</p>
+          </div>
+          <div class="bg-surface-card border border-border rounded-md p-4">
+            <span class="font-label text-label-md text-on-surface-muted">Thiếu hàng</span>
+            <p id="sum-shortage" class="font-display text-headline-lg text-danger tabular-nums mt-1">1</p>
+          </div>
+        </section>
+
+        <!-- Stocktake Detail Table -->
+        <section class="bg-surface-card border border-border rounded-md overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-subtle border-b border-border">
+                <tr>
+                  <th class="px-4 py-3 font-label text-label-md text-on-surface-muted uppercase">Mã SP</th>
+                  <th class="px-4 py-3 font-label text-label-md text-on-surface-muted uppercase">Tên sản phẩm</th>
+                  <th class="px-4 py-3 font-label text-label-md text-on-surface-muted uppercase">ĐVT</th>
+                  <th class="px-4 py-3 font-label text-label-md text-on-surface-muted uppercase text-right">SL hệ thống</th>
+                  <th class="px-4 py-3 font-label text-label-md text-on-surface-muted uppercase text-right">SL thực tế</th>
+                  <th class="px-4 py-3 font-label text-label-md text-on-surface-muted uppercase text-right">Chênh lệch</th>
+                  <th class="px-4 py-3 font-label text-label-md text-on-surface-muted uppercase">Trạng thái</th>
+                  <th class="px-4 py-3 font-label text-label-md text-on-surface-muted uppercase">Ghi chú</th>
+                </tr>
+              </thead>
+              <tbody id="st-rows" class="divide-y divide-border">
+                <tr data-sys="100">
+                  <td class="px-4 py-3.5 font-mono text-mono-sm">SP-001</td>
+                  <td class="px-4 py-3.5 text-body-md font-medium">Thùng carton 5 lớp 60x40x40</td>
+                  <td class="px-4 py-3.5 text-body-md">Cái</td>
+                  <td class="px-4 py-3.5 text-right tabular-nums text-on-surface-muted font-medium">100</td>
+                  <td class="px-4 py-3.5 text-right"><input type="number" min="0" value="94" oninput="calcDiff(this)" class="w-24 px-2.5 py-1.5 rounded border border-border text-right text-body-md tabular-nums focus:border-primary focus-visible:ring-2 focus-visible:ring-primary"></td>
+                  <td class="px-4 py-3.5 text-right tabular-nums font-bold diff-val text-danger">-6</td>
+                  <td class="px-4 py-3.5 diff-badge whitespace-nowrap"><span class="px-2.5 py-1 whitespace-nowrap rounded-full bg-danger-container text-on-danger-container font-label text-label-sm">Thiếu hàng</span></td>
+                  <td class="px-4 py-3.5"><input type="text" value="Hỏng do ẩm ướt 6 cái" class="w-full px-2.5 py-1.5 rounded border border-border text-body-sm"></td>
+                </tr>
+                <tr data-sys="45">
+                  <td class="px-4 py-3.5 font-mono text-mono-sm">SP-002</td>
+                  <td class="px-4 py-3.5 text-body-md font-medium">Băng keo trong 48mm x 100y</td>
+                  <td class="px-4 py-3.5 text-body-md">Cuộn</td>
+                  <td class="px-4 py-3.5 text-right tabular-nums text-on-surface-muted font-medium">45</td>
+                  <td class="px-4 py-3.5 text-right"><input type="number" min="0" value="48" oninput="calcDiff(this)" class="w-24 px-2.5 py-1.5 rounded border border-border text-right text-body-md tabular-nums focus:border-primary focus-visible:ring-2 focus-visible:ring-primary"></td>
+                  <td class="px-4 py-3.5 text-right tabular-nums font-bold diff-val text-on-info-container">+3</td>
+                  <td class="px-4 py-3.5 diff-badge whitespace-nowrap"><span class="px-2.5 py-1 whitespace-nowrap rounded-full bg-info-container text-on-info-container font-label text-label-sm">Thừa hàng</span></td>
+                  <td class="px-4 py-3.5"><input type="text" value="Chưa ghi nhận hoàn trả" class="w-full px-2.5 py-1.5 rounded border border-border text-body-sm"></td>
+                </tr>
+                <tr data-sys="320">
+                  <td class="px-4 py-3.5 font-mono text-mono-sm">SP-004</td>
+                  <td class="px-4 py-3.5 text-body-md font-medium">Pallet nhựa 1200x1000x150mm</td>
+                  <td class="px-4 py-3.5 text-body-md">Cái</td>
+                  <td class="px-4 py-3.5 text-right tabular-nums text-on-surface-muted font-medium">320</td>
+                  <td class="px-4 py-3.5 text-right"><input type="number" min="0" value="320" oninput="calcDiff(this)" class="w-24 px-2.5 py-1.5 rounded border border-border text-right text-body-md tabular-nums focus:border-primary focus-visible:ring-2 focus-visible:ring-primary"></td>
+                  <td class="px-4 py-3.5 text-right tabular-nums font-bold diff-val text-on-success-container">0</td>
+                  <td class="px-4 py-3.5 diff-badge whitespace-nowrap"><span class="px-2.5 py-1 whitespace-nowrap rounded-full bg-success-container text-on-success-container font-label text-label-sm">Khớp số liệu</span></td>
+                  <td class="px-4 py-3.5"><input type="text" placeholder="Ghi chú..." class="w-full px-2.5 py-1.5 rounded border border-border text-body-sm"></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <div class="flex flex-wrap items-center justify-end gap-3">
+          <a href="../09-stocktaking/KiemKeKho.html" class="px-4 py-2.5 rounded border border-border bg-surface-card text-on-surface hover:bg-surface-subtle font-label text-label-lg">Hủy bỏ</a>
+          <a href="../09-stocktaking/KiemKeKho.html" class="px-4 py-2.5 rounded border border-primary text-primary bg-surface-card hover:bg-primary-container/30 font-label text-label-lg">Lưu nháp</a>
+          <button type="button" onclick="document.getElementById(&#39;st-confirm-dialog&#39;).showModal()" class="whitespace-nowrap px-5 py-2.5 rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg">Xác nhận điều chỉnh tồn kho</button>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Strong Confirmation Dialog -->
+  <dialog id="st-confirm-dialog" role="alertdialog" class="rounded-md bg-surface-card border border-border p-6 max-w-md w-full backdrop:bg-on-surface/40">
+    <header class="flex items-start gap-3 mb-3">
+      <span class="w-10 h-10 rounded-full bg-warning-container text-on-warning-container flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[20px]">warning</span></span>
+      <div>
+        <h2 class="font-headline text-headline-sm text-on-surface">Xác nhận áp dụng kết quả kiểm kê?</h2>
+        <p class="font-body text-body-sm text-on-surface-muted mt-1">Số lượng thực tế đã kiểm đếm sẽ trở thành số lượng tồn kho chính thức trên hệ thống. Lịch sử điều chỉnh sẽ được lưu lại và không thể hoàn tác.</p>
+      </div>
+    </header>
+    <footer class="flex items-center justify-end gap-3 pt-4">
+      <button type="button" onclick="document.getElementById(&#39;st-confirm-dialog&#39;).close()" class="whitespace-nowrap px-4 py-2 rounded border border-border text-on-surface hover:bg-surface-subtle font-label text-label-lg">Kiểm tra lại</button>
+      <a href="../03-inventory/QuanLyTonKho.html" class="px-4 py-2 rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg">Xác nhận điều chỉnh</a>
+    </footer>
+  </dialog>
+
+  <script>
+    function calcDiff(inp) {
+      const tr = inp.closest('tr');
+      const sys = Number(tr.dataset.sys);
+      const act = Math.max(0, Number(inp.value || 0));
+      const diff = act - sys;
+      const valEl = tr.querySelector('.diff-val');
+      const badgeEl = tr.querySelector('.diff-badge');
+      valEl.textContent = diff > 0 ? '+' + diff : String(diff);
+      if (diff > 0) {
+        valEl.className = 'px-4 py-3.5 text-right tabular-nums font-bold diff-val text-info';
+        badgeEl.innerHTML = '<span class="px-2.5 py-1 whitespace-nowrap rounded-full bg-info-container text-on-info-container font-label text-label-sm">Thừa hàng</span>';
+      } else if (diff < 0) {
+        valEl.className = 'px-4 py-3.5 text-right tabular-nums font-bold diff-val text-danger';
+        badgeEl.innerHTML = '<span class="px-2.5 py-1 whitespace-nowrap rounded-full bg-danger-container text-on-danger-container font-label text-label-sm">Thiếu hàng</span>';
+      } else {
+        valEl.className = 'px-4 py-3.5 text-right tabular-nums font-bold diff-val text-success';
+        badgeEl.innerHTML = '<span class="px-2.5 py-1 whitespace-nowrap rounded-full bg-success-container text-on-success-container font-label text-label-sm">Khớp số liệu</span>';
+      }
+      updateSummary();
+    }
+    function updateSummary() {
+      let match = 0, surplus = 0, shortage = 0;
+      document.querySelectorAll('#st-rows tr').forEach(tr => {
+        const sys = Number(tr.dataset.sys);
+        const act = Math.max(0, Number(tr.querySelector('input[type="number"]').value || 0));
+        if (act > sys) surplus++;
+        else if (act < sys) shortage++;
+        else match++;
+      });
+      document.getElementById('sum-match').textContent = match;
+      document.getElementById('sum-surplus').textContent = surplus;
+      document.getElementById('sum-shortage').textContent = shortage;
+    }
+  </script>
+
+
+</body></html>

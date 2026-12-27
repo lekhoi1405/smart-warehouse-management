@@ -1,0 +1,365 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quản lý sản phẩm — Smart Warehouse Management</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="2c1e8901369a53c9===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2563EB',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#1D4ED8',
+        'primary-container': '#DBEAFE',
+        'on-primary-container': '#1E3A8A',
+        'sidebar': '#14233B',
+        'on-sidebar': '#F1F5F9',
+        'sidebar-muted': '#94A3B8',
+        'sidebar-active': '#1E3A5F',
+        'surface': '#F8FAFC',
+        'on-surface': '#1E293B',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#1E293B',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-muted': '#475569',
+        'border': '#E2E8F0',
+        'border-strong': '#CBD5E1',
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#166534',
+        'warning': '#F59E0B',
+        'on-warning': '#1E293B',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#92400E',
+        'danger': '#DC2626',
+        'on-danger': '#FFFFFF',
+        'danger-container': '#FEE2E2',
+        'on-danger-container': '#991B1B',
+        'info': '#0EA5E9',
+        'on-info': '#333333',
+        'info-container': '#E0F2FE',
+        'on-info-container': '#075985',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'headline-sm': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex">
+    <aside id="app-sidebar" class="w-[250px] shrink-0 bg-sidebar text-on-sidebar min-h-screen flex flex-col justify-between border-r border-sidebar-active hidden lg:flex">
+      <div class="flex flex-col">
+        <div class="h-16 px-5 flex items-center gap-3 border-b border-sidebar-active">
+          <div class="w-8 h-8 rounded bg-primary flex items-center justify-center text-on-primary shrink-0"><span class="material-symbols-outlined text-[20px]">warehouse</span></div>
+          <div><p class="font-label text-label-lg text-on-sidebar">Smart Warehouse</p><p class="font-label text-label-sm text-sidebar-muted">WMS v2.4</p></div>
+        </div>
+        <nav class="p-3 flex flex-col gap-5" aria-label="Điều hướng chính">
+          <div class="flex flex-col gap-1">
+            <span class="px-3 py-1 font-label text-label-sm text-sidebar-muted uppercase">Tổng quan</span>
+            <a href="../02-dashboard/TongQuan.html" class="flex items-center gap-3 px-3 py-2 rounded text-sidebar-muted hover:bg-sidebar-active/60 hover:text-on-sidebar font-label text-label-lg"><span class="material-symbols-outlined text-[20px]">dashboard</span><span>Tổng quan</span></a>
+          </div>
+          <div class="flex flex-col gap-1">
+            <span class="px-3 py-1 font-label text-label-sm text-sidebar-muted uppercase">Quản lý kho</span>
+            <a href="../06-stock-documents/QuanLyPhieuNhapXuat.html" class="flex items-center gap-3 px-3 py-2 rounded text-sidebar-muted hover:bg-sidebar-active/60 hover:text-on-sidebar font-label text-label-lg"><span class="material-symbols-outlined text-[20px]">receipt_long</span><span>Chứng từ nhập / xuất</span></a>
+            <a href="../03-inventory/QuanLyTonKho.html" class="flex items-center gap-3 px-3 py-2 rounded text-sidebar-muted hover:bg-sidebar-active/60 hover:text-on-sidebar font-label text-label-lg"><span class="material-symbols-outlined text-[20px]">inventory_2</span><span>Quản lý tồn kho</span></a>
+            <a href="../09-stocktaking/KiemKeKho.html" class="flex items-center gap-3 px-3 py-2 rounded text-sidebar-muted hover:bg-sidebar-active/60 hover:text-on-sidebar font-label text-label-lg"><span class="material-symbols-outlined text-[20px]">fact_check</span><span>Kiểm kê kho</span></a>
+          </div>
+          <div class="flex flex-col gap-1">
+            <span class="px-3 py-1 font-label text-label-sm text-sidebar-muted uppercase">Danh mục</span>
+            <a href="../04-products/QuanLySanPham.html" class="flex items-center gap-3 px-3 py-2 rounded bg-sidebar-active text-on-sidebar font-label text-label-lg"><span class="material-symbols-outlined text-[20px]">package_2</span><span>Sản phẩm</span></a>
+            <a href="../05-suppliers/QuanLyNhaCungCap.html" class="flex items-center gap-3 px-3 py-2 rounded text-sidebar-muted hover:bg-sidebar-active/60 hover:text-on-sidebar font-label text-label-lg"><span class="material-symbols-outlined text-[20px]">local_shipping</span><span>Nhà cung cấp</span></a>
+          </div>
+          <div class="flex flex-col gap-1">
+            <span class="px-3 py-1 font-label text-label-sm text-sidebar-muted uppercase">Giám sát</span>
+            <a href="../11-low-stock-alerts/CanhBaoTonKhoThap.html" class="flex items-center justify-between px-3 py-2 rounded text-sidebar-muted hover:bg-sidebar-active/60 hover:text-on-sidebar font-label text-label-lg">
+              <span class="flex items-center gap-3"><span class="material-symbols-outlined text-[20px]">notifications_active</span><span>Cảnh báo tồn kho thấp</span></span>
+              <span class="px-1.5 py-0.5 rounded-full bg-danger text-on-danger text-label-sm font-label">4</span>
+            </a>
+          </div>
+          <div class="flex flex-col gap-1">
+            <span class="px-3 py-1 font-label text-label-sm text-sidebar-muted uppercase">Thống kê và báo cáo</span>
+            <a href="../12-movement-statistics/ThongKeNhapXuat.html" class="flex items-center gap-3 px-3 py-2 rounded text-sidebar-muted hover:bg-sidebar-active/60 hover:text-on-sidebar font-label text-label-lg"><span class="material-symbols-outlined text-[20px]">bar_chart</span><span>Thống kê nhập - xuất</span></a>
+            <a href="../13-closing-stock/TonKhoCuoiKy.html" class="flex items-center gap-3 px-3 py-2 rounded text-sidebar-muted hover:bg-sidebar-active/60 hover:text-on-sidebar font-label text-label-lg"><span class="material-symbols-outlined text-[20px]">inventory</span><span>Tồn kho cuối kỳ</span></a>
+            <a href="../14-report-export/XuatBaoCao.html" class="flex items-center gap-3 px-3 py-2 rounded text-sidebar-muted hover:bg-sidebar-active/60 hover:text-on-sidebar font-label text-label-lg"><span class="material-symbols-outlined text-[20px]">download</span><span>Xuất báo cáo</span></a>
+          </div>
+        </nav>
+      </div>
+    </aside>
+
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="h-16 bg-surface-card border-b border-border px-6 flex items-center justify-between gap-4 sticky top-0 z-20">
+        <div class="flex items-center gap-3">
+          <button type="button" onclick="document.getElementById(&#39;app-sidebar&#39;).classList.toggle(&#39;hidden&#39;)" aria-label="Thu gọn hoặc mở thanh điều hướng" class="whitespace-nowrap p-2 rounded text-on-surface-muted hover:bg-surface-subtle"><span class="material-symbols-outlined text-[20px]">menu</span></button>
+          <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-body-sm">
+            <span class="text-on-surface-muted">Danh mục</span><span class="text-on-surface-muted">/</span><span class="font-medium text-on-surface">Sản phẩm</span>
+          </nav>
+        </div>
+        <div class="flex items-center gap-4">
+          <a href="../11-low-stock-alerts/CanhBaoTonKhoThap.html" aria-label="Cảnh báo" class="relative p-2 rounded text-on-surface-muted hover:bg-surface-subtle"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-danger"></span></a>
+          <div class="flex items-center gap-3 pl-3 border-l border-border">
+            <div class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-label text-label-md font-semibold">MT</div>
+            <div class="hidden sm:flex flex-col"><span class="font-label text-label-md text-on-surface">Nguyễn Minh Tuấn</span><span class="font-label text-label-sm text-on-surface-muted">Quản lý kho</span></div>
+            <a href="../01-login/DangNhap.html" title="Đăng xuất" class="p-1.5 rounded text-on-surface-muted hover:bg-danger-container hover:text-danger"><span class="material-symbols-outlined text-[18px]">logout</span></a>
+          </div>
+        </div>
+      </header>
+
+      <main class="p-6 flex flex-col gap-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Quản lý sản phẩm</h1>
+            <p class="font-body text-body-md text-on-surface-muted">Danh mục hàng hóa, đơn vị tính và ngưỡng cảnh báo tồn kho tối thiểu.</p>
+          </div>
+          <button type="button" onclick="openProductModal(&#39;add&#39;)" class="whitespace-nowrap inline-flex items-center gap-2 px-4 py-2.5 rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]">add</span>
+            <span>Thêm sản phẩm</span>
+          </button>
+        </div>
+
+        <!-- Filters -->
+        <section class="bg-surface-card border border-border rounded-md p-4 grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+          <label class="md:col-span-6 flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface">Tìm kiếm</span>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined text-[18px] text-on-surface-muted absolute left-3">search</span>
+              <input type="search" placeholder="Tìm theo mã sản phẩm hoặc tên sản phẩm..." class="w-full pl-9 pr-3 py-2 rounded border border-border bg-surface-card text-body-md focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+            </div>
+          </label>
+          <label class="md:col-span-3 flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface">Danh mục</span>
+            <select class="w-full px-3 py-2 rounded border border-border bg-surface-card text-body-md focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+              <option>Tất cả danh mục</option>
+              <option>Bao bì</option>
+              <option>Vật tư đóng gói</option>
+              <option>Thiết bị lưu trữ</option>
+              <option>Vật tư in ấn</option>
+            </select>
+          </label>
+          <label class="md:col-span-3 flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface">Trạng thái</span>
+            <select class="w-full px-3 py-2 rounded border border-border bg-surface-card text-body-md focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+              <option>Tất cả trạng thái</option>
+              <option>Đang sử dụng (ACTIVE)</option>
+              <option>Ngừng sử dụng (INACTIVE)</option>
+            </select>
+          </label>
+        </section>
+
+        <!-- Product Table -->
+        <section class="bg-surface-card border border-border rounded-md overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-subtle border-b border-border">
+                <tr>
+                  <th class="px-4 py-3 font-label text-label-md text-on-surface-muted uppercase">Mã sản phẩm</th>
+                  <th class="px-4 py-3 font-label text-label-md text-on-surface-muted uppercase">Tên sản phẩm</th>
+                  <th class="px-4 py-3 font-label text-label-md text-on-surface-muted uppercase">Danh mục</th>
+                  <th class="px-4 py-3 font-label text-label-md text-on-surface-muted uppercase">Đơn vị tính</th>
+                  <th class="px-4 py-3 font-label text-label-md text-on-surface-muted uppercase text-right">Ngưỡng tồn tối thiểu</th>
+                  <th class="px-4 py-3 font-label text-label-md text-on-surface-muted uppercase">Trạng thái</th>
+                  <th class="px-4 py-3 font-label text-label-md text-on-surface-muted uppercase text-right">Thao tác</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-border">
+                <tr class="hover:bg-surface">
+                  <td class="px-4 py-3.5 font-mono text-mono-sm text-on-surface">SP-001</td>
+                  <td class="px-4 py-3.5 text-body-md font-medium text-on-surface">Thùng carton 5 lớp 60x40x40</td>
+                  <td class="px-4 py-3.5 text-body-md text-on-surface-muted">Bao bì</td>
+                  <td class="px-4 py-3.5 text-body-md text-on-surface">Cái</td>
+                  <td class="px-4 py-3.5 text-body-md text-right tabular-nums">300</td>
+                  <td class="px-4 py-3.5"><span class="px-2.5 py-1 whitespace-nowrap rounded-full bg-success-container text-on-success-container font-label text-label-md">Đang sử dụng</span></td>
+                  <td class="px-4 py-3.5 text-right space-x-1">
+                    <button type="button" onclick="openProductModal(&#39;edit&#39;)" class="whitespace-nowrap px-2.5 py-1.5 rounded border border-border hover:bg-surface-subtle text-label-md font-label">Chỉnh sửa</button>
+                    <button type="button" onclick="document.getElementById(&#39;deactivate-dialog&#39;).showModal()" class="whitespace-nowrap px-2.5 py-1.5 rounded border border-danger/30 text-danger hover:bg-danger-container text-label-md font-label">Ngừng sử dụng</button>
+                  </td>
+                </tr>
+                <tr class="hover:bg-surface">
+                  <td class="px-4 py-3.5 font-mono text-mono-sm text-on-surface">SP-002</td>
+                  <td class="px-4 py-3.5 text-body-md font-medium text-on-surface">Băng keo trong 48mm x 100y</td>
+                  <td class="px-4 py-3.5 text-body-md text-on-surface-muted">Vật tư đóng gói</td>
+                  <td class="px-4 py-3.5 text-body-md text-on-surface">Cuộn</td>
+                  <td class="px-4 py-3.5 text-body-md text-right tabular-nums">100</td>
+                  <td class="px-4 py-3.5"><span class="px-2.5 py-1 whitespace-nowrap rounded-full bg-success-container text-on-success-container font-label text-label-md">Đang sử dụng</span></td>
+                  <td class="px-4 py-3.5 text-right space-x-1">
+                    <button type="button" onclick="openProductModal(&#39;edit&#39;)" class="whitespace-nowrap px-2.5 py-1.5 rounded border border-border hover:bg-surface-subtle text-label-md font-label">Chỉnh sửa</button>
+                    <button type="button" onclick="document.getElementById(&#39;deactivate-dialog&#39;).showModal()" class="whitespace-nowrap px-2.5 py-1.5 rounded border border-danger/30 text-danger hover:bg-danger-container text-label-md font-label">Ngừng sử dụng</button>
+                  </td>
+                </tr>
+                <tr class="hover:bg-surface">
+                  <td class="px-4 py-3.5 font-mono text-mono-sm text-on-surface">SP-003</td>
+                  <td class="px-4 py-3.5 text-body-md font-medium text-on-surface">Màng PE quấn pallet 50cm</td>
+                  <td class="px-4 py-3.5 text-body-md text-on-surface-muted">Vật tư đóng gói</td>
+                  <td class="px-4 py-3.5 text-body-md text-on-surface">Cuộn</td>
+                  <td class="px-4 py-3.5 text-body-md text-right tabular-nums">50</td>
+                  <td class="px-4 py-3.5"><span class="px-2.5 py-1 whitespace-nowrap rounded-full bg-success-container text-on-success-container font-label text-label-md">Đang sử dụng</span></td>
+                  <td class="px-4 py-3.5 text-right space-x-1">
+                    <button type="button" onclick="openProductModal(&#39;edit&#39;)" class="whitespace-nowrap px-2.5 py-1.5 rounded border border-border hover:bg-surface-subtle text-label-md font-label">Chỉnh sửa</button>
+                    <button type="button" onclick="document.getElementById(&#39;deactivate-dialog&#39;).showModal()" class="whitespace-nowrap px-2.5 py-1.5 rounded border border-danger/30 text-danger hover:bg-danger-container text-label-md font-label">Ngừng sử dụng</button>
+                  </td>
+                </tr>
+                <tr class="hover:bg-surface">
+                  <td class="px-4 py-3.5 font-mono text-mono-sm text-on-surface-muted">SP-009</td>
+                  <td class="px-4 py-3.5 text-body-md font-medium text-on-surface-muted">Hộp giấy kraft nắp gài 20x15x10</td>
+                  <td class="px-4 py-3.5 text-body-md text-on-surface-muted">Bao bì</td>
+                  <td class="px-4 py-3.5 text-body-md text-on-surface-muted">Cái</td>
+                  <td class="px-4 py-3.5 text-body-md text-right tabular-nums text-on-surface-muted">200</td>
+                  <td class="px-4 py-3.5"><span class="px-2.5 py-1 rounded-full bg-surface-subtle text-on-surface-muted font-label text-label-md">Ngừng sử dụng</span></td>
+                  <td class="px-4 py-3.5 text-right space-x-1">
+                    <button type="button" onclick="openProductModal(&#39;edit&#39;)" class="whitespace-nowrap px-2.5 py-1.5 rounded border border-border hover:bg-surface-subtle text-label-md font-label">Chỉnh sửa</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="px-4 py-3 border-t border-border flex items-center justify-between bg-surface-card">
+            <span class="font-body text-body-sm text-on-surface-muted">Hiển thị 1–4 trên 148 sản phẩm</span>
+            <div class="flex items-center gap-1">
+              <button type="button" class="whitespace-nowrap px-2.5 py-1 rounded border border-border text-body-sm text-on-surface-muted">Trước</button>
+              <button type="button" class="whitespace-nowrap px-2.5 py-1 rounded bg-primary text-on-primary text-body-sm font-medium">1</button>
+              <button type="button" class="whitespace-nowrap px-2.5 py-1 rounded border border-border text-body-sm text-on-surface hover:bg-surface-subtle">2</button>
+              <button type="button" class="whitespace-nowrap px-2.5 py-1 rounded border border-border text-body-sm text-on-surface hover:bg-surface-subtle">Sau</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Add/Edit Product Modal -->
+  <dialog id="product-modal" class="rounded-md bg-surface-card border border-border p-6 max-w-lg w-full backdrop:bg-on-surface/40">
+    <header class="flex items-center justify-between pb-4 border-b border-border mb-4">
+      <h2 id="pm-title" class="font-headline text-headline-md text-on-surface">Thêm sản phẩm mới</h2>
+      <button type="button" onclick="document.getElementById(&#39;product-modal&#39;).close()" class="whitespace-nowrap p-1.5 rounded text-on-surface-muted hover:bg-surface-subtle"><span class="material-symbols-outlined text-[20px]">close</span></button>
+    </header>
+    <form class="flex flex-col gap-4" onsubmit="event.preventDefault(); document.getElementById(&#39;product-modal&#39;).close();">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-md text-on-surface">Mã sản phẩm <span class="text-danger">*</span></span>
+          <input id="pm-code" type="text" required placeholder="VD: SP-010" class="px-3 py-2 rounded border border-border text-body-md font-mono focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+        </label>
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-md text-on-surface">Đơn vị tính <span class="text-danger">*</span></span>
+          <input id="pm-unit" type="text" required placeholder="VD: Cái, Cuộn, Hộp" class="px-3 py-2 rounded border border-border text-body-md focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+        </label>
+      </div>
+      <label class="flex flex-col gap-1.5">
+        <span class="font-label text-label-md text-on-surface">Tên sản phẩm <span class="text-danger">*</span></span>
+        <input id="pm-name" type="text" required placeholder="Nhập tên sản phẩm" class="px-3 py-2 rounded border border-border text-body-md focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+      </label>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-md text-on-surface">Danh mục</span>
+          <select class="px-3 py-2 rounded border border-border text-body-md focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+            <option>Bao bì</option>
+            <option>Vật tư đóng gói</option>
+            <option>Thiết bị lưu trữ</option>
+            <option>Vật tư in ấn</option>
+          </select>
+        </label>
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-md text-on-surface">Ngưỡng tồn tối thiểu <span class="text-danger">*</span></span>
+          <input type="number" min="0" value="50" required class="px-3 py-2 rounded border border-border text-body-md tabular-nums focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+        </label>
+      </div>
+      <label class="flex flex-col gap-1.5">
+        <span class="font-label text-label-md text-on-surface">Mô tả</span>
+        <textarea rows="2" placeholder="Thông tin quy cách đóng gói, kích thước..." class="px-3 py-2 rounded border border-border text-body-md focus:border-primary focus-visible:ring-2 focus-visible:ring-primary"></textarea>
+      </label>
+      <footer class="flex items-center justify-end gap-3 pt-3 border-t border-border">
+        <button type="button" onclick="document.getElementById(&#39;product-modal&#39;).close()" class="whitespace-nowrap px-4 py-2 rounded border border-border text-on-surface hover:bg-surface-subtle font-label text-label-lg">Hủy bỏ</button>
+        <button type="submit" class="whitespace-nowrap px-4 py-2 rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg">Lưu sản phẩm</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- Deactivate Confirmation Dialog -->
+  <dialog id="deactivate-dialog" role="alertdialog" class="rounded-md bg-surface-card border border-border p-6 max-w-md w-full backdrop:bg-on-surface/40">
+    <header class="flex items-start gap-3 mb-3">
+      <span class="w-10 h-10 whitespace-nowrap rounded-full bg-danger-container text-danger flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[20px]">warning</span></span>
+      <div>
+        <h2 class="font-headline text-headline-sm text-on-surface">Ngừng sử dụng sản phẩm?</h2>
+        <p class="font-body text-body-sm text-on-surface-muted mt-1">Sản phẩm sẽ chuyển sang trạng thái Ngừng sử dụng (INACTIVE) và không thể chọn trong chứng từ mới. Lịch sử tồn kho vẫn được giữ nguyên.</p>
+      </div>
+    </header>
+    <footer class="flex items-center justify-end gap-3 pt-4">
+      <button type="button" onclick="document.getElementById(&#39;deactivate-dialog&#39;).close()" class="whitespace-nowrap px-4 py-2 rounded border border-border text-on-surface hover:bg-surface-subtle font-label text-label-lg">Hủy bỏ</button>
+      <button type="button" onclick="document.getElementById(&#39;deactivate-dialog&#39;).close()" class="whitespace-nowrap px-4 py-2 rounded bg-danger text-on-danger hover:opacity-90 font-label text-label-lg">Xác nhận ngừng sử dụng</button>
+    </footer>
+  </dialog>
+
+  <script>
+    function openProductModal(mode) {
+      document.getElementById('pm-title').textContent = mode === 'edit' ? 'Chỉnh sửa thông tin sản phẩm' : 'Thêm sản phẩm mới';
+      if (mode === 'edit') {
+        document.getElementById('pm-code').value = 'SP-001';
+        document.getElementById('pm-unit').value = 'Cái';
+        document.getElementById('pm-name').value = 'Thùng carton 5 lớp 60x40x40';
+      } else {
+        document.getElementById('pm-code').value = '';
+        document.getElementById('pm-unit').value = '';
+        document.getElementById('pm-name').value = '';
+      }
+      document.getElementById('product-modal').showModal();
+    }
+  </script>
+
+
+</body></html>

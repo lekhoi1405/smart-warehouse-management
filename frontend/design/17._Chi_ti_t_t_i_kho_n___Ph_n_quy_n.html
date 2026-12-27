@@ -1,0 +1,270 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chi tiết tài khoản &amp; Phân quyền — Smart Warehouse Management</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="2c1e8901369a53c9===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2563EB',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#1D4ED8',
+        'primary-container': '#DBEAFE',
+        'on-primary-container': '#1E3A8A',
+        'sidebar': '#14233B',
+        'on-sidebar': '#F1F5F9',
+        'sidebar-muted': '#94A3B8',
+        'sidebar-active': '#1E3A5F',
+        'surface': '#F8FAFC',
+        'on-surface': '#1E293B',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#1E293B',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-muted': '#475569',
+        'border': '#E2E8F0',
+        'border-strong': '#CBD5E1',
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#166534',
+        'warning': '#F59E0B',
+        'on-warning': '#1E293B',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#92400E',
+        'danger': '#DC2626',
+        'on-danger': '#FFFFFF',
+        'danger-container': '#FEE2E2',
+        'on-danger-container': '#991B1B',
+        'info': '#0EA5E9',
+        'on-info': '#333333',
+        'info-container': '#E0F2FE',
+        'on-info-container': '#075985',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'headline-sm': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex">
+    <aside id="app-sidebar" class="w-[250px] shrink-0 bg-sidebar text-on-sidebar min-h-screen flex flex-col justify-between border-r border-sidebar-active hidden lg:flex">
+      <div class="flex flex-col">
+        <div class="h-16 px-5 flex items-center gap-3 border-b border-sidebar-active">
+          <div class="w-8 h-8 rounded bg-primary flex items-center justify-center text-on-primary shrink-0"><span class="material-symbols-outlined text-[20px]">admin_panel_settings</span></div>
+          <div><p class="font-label text-label-lg text-on-sidebar">Smart Warehouse</p><p class="font-label text-label-sm text-sidebar-muted">Cổng Quản trị viên</p></div>
+        </div>
+        <nav class="p-3 flex flex-col gap-5" aria-label="Điều hướng quản trị">
+          <div class="flex flex-col gap-1">
+            <span class="px-3 py-1 font-label text-label-sm text-sidebar-muted uppercase">Quản trị hệ thống</span>
+            <a href="../15-user-accounts/QuanLyTaiKhoan.html" class="flex items-center gap-3 px-3 py-2 rounded text-sidebar-muted hover:bg-sidebar-active/60 hover:text-on-sidebar font-label text-label-lg"><span class="material-symbols-outlined text-[20px]">manage_accounts</span><span>Quản lý tài khoản</span></a>
+            <a href="../17-account-detail/ChiTietTaiKhoanPhanQuyen.html" class="flex items-center gap-3 px-3 py-2 rounded bg-sidebar-active text-on-sidebar font-label text-label-lg"><span class="material-symbols-outlined text-[20px]">verified_user</span><span>Vai trò và quyền hạn</span></a>
+          </div>
+        </nav>
+      </div>
+    </aside>
+
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="h-16 bg-surface-card border-b border-border px-6 flex items-center justify-between gap-4 sticky top-0 z-20">
+        <div class="flex items-center gap-3">
+          <a href="../15-user-accounts/QuanLyTaiKhoan.html" class="p-2 rounded text-on-surface-muted hover:bg-surface-subtle"><span class="material-symbols-outlined text-[20px]">arrow_back</span></a>
+          <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-body-sm">
+            <a href="../15-user-accounts/QuanLyTaiKhoan.html" class="text-on-surface-muted hover:text-primary">Quản lý tài khoản</a>
+            <span class="text-on-surface-muted">/</span>
+            <span class="font-medium text-on-surface font-mono">nam.lh</span>
+          </nav>
+        </div>
+        <div class="flex items-center gap-3 pl-3 border-l border-border">
+          <div class="w-8 h-8 rounded-full bg-sidebar text-on-sidebar flex items-center justify-center font-label text-label-md font-semibold">QB</div>
+          <div class="hidden sm:flex flex-col"><span class="font-label text-label-md text-on-surface">Trần Quốc Bảo</span><span class="font-label text-label-sm text-on-surface-muted">Quản trị viên (ADMIN)</span></div>
+        </div>
+      </header>
+
+      <main class="p-6 flex flex-col gap-6 max-w-5xl">
+        <!-- Account Summary Banner -->
+        <section class="bg-surface-card border border-border rounded-md p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-headline text-headline-md">HN</div>
+            <div>
+              <div class="flex items-center gap-2.5">
+                <h1 class="font-headline text-headline-md text-on-surface">Lê Hoàng Nam</h1>
+                <span class="px-2.5 py-0.5 whitespace-nowrap rounded-full bg-success-container text-on-success-container font-label text-label-sm">ACTIVE</span>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-muted">Tên đăng nhập: <strong class="font-mono text-on-surface">nam.lh</strong> • Vai trò: <strong class="text-on-surface">Nhân viên kho (WAREHOUSE_STAFF)</strong></p>
+            </div>
+          </div>
+          <button type="button" class="whitespace-nowrap px-4 py-2 rounded border border-danger/30 text-danger hover:bg-danger-container font-label text-label-md">Vô hiệu hóa tài khoản</button>
+        </section>
+
+        <!-- Tabs -->
+        <div class="border-b border-border flex items-center gap-6">
+          <button type="button" onclick="showTab(&#39;info&#39;)" id="t-info" class="whitespace-nowrap pb-3 border-b-2 border-transparent text-on-surface-muted hover:text-on-surface font-label text-label-lg">Thông tin tài khoản</button>
+          <button type="button" onclick="showTab(&#39;roles&#39;)" id="t-roles" class="whitespace-nowrap pb-3 border-b-2 border-transparent text-on-surface-muted hover:text-on-surface font-label text-label-lg">Vai trò</button>
+          <button type="button" onclick="showTab(&#39;perms&#39;)" id="t-perms" class="whitespace-nowrap pb-3 border-b-2 border-primary text-primary font-label text-label-lg">Quyền hạn</button>
+        </div>
+
+        <!-- Tab 1: Info -->
+        <section id="panel-info" class="hidden bg-surface-card border border-border rounded-md p-6 grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div><span class="font-label text-label-sm text-on-surface-muted">Tên đăng nhập</span><p class="font-mono text-body-md text-on-surface mt-1">nam.lh</p></div>
+          <div><span class="font-label text-label-sm text-on-surface-muted">Họ và tên</span><p class="text-body-md text-on-surface mt-1">Lê Hoàng Nam</p></div>
+          <div><span class="font-label text-label-sm text-on-surface-muted">Email</span><p class="text-body-md text-on-surface mt-1">nam.lh@smartwms.vn</p></div>
+          <div><span class="font-label text-label-sm text-on-surface-muted">Số điện thoại</span><p class="text-body-md text-on-surface tabular-nums mt-1">0902 345 678</p></div>
+          <div><span class="font-label text-label-sm text-on-surface-muted">Trạng thái</span><p class="text-body-md text-on-success-container font-medium mt-1">Đang hoạt động (ACTIVE)</p></div>
+          <div><span class="font-label text-label-sm text-on-surface-muted">Vai trò hiện tại</span><p class="text-body-md text-on-surface mt-1">WAREHOUSE_STAFF (Nhân viên kho)</p></div>
+        </section>
+
+        <!-- Tab 2: Roles -->
+        <section id="panel-roles" class="hidden bg-surface-card border border-border rounded-md p-6 flex flex-col gap-4">
+          <p class="font-body text-body-md text-on-surface-muted">Chọn vai trò để thay thế tập vai trò được gán cho tài khoản này (không tạo mới định nghĩa vai trò).</p>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <label class="p-4 rounded border border-primary bg-primary-container/20 flex items-start gap-3 cursor-pointer">
+              <input type="checkbox" checked class="mt-1 rounded border-border text-primary">
+              <div><span class="font-label text-label-lg block">Nhân viên kho</span><span class="font-mono text-label-sm text-on-surface-muted">WAREHOUSE_STAFF</span></div>
+            </label>
+            <label class="p-4 rounded border border-border flex items-start gap-3 cursor-pointer">
+              <input type="checkbox" class="mt-1 rounded border-border text-primary">
+              <div><span class="font-label text-label-lg block">Quản lý kho</span><span class="font-mono text-label-sm text-on-surface-muted">WAREHOUSE_MANAGER</span></div>
+            </label>
+            <label class="p-4 rounded border border-border flex items-start gap-3 cursor-pointer">
+              <input type="checkbox" class="mt-1 rounded border-border text-primary">
+              <div><span class="font-label text-label-md block">Quản trị viên</span><span class="font-mono text-label-sm text-on-surface-muted">ADMIN</span></div>
+            </label>
+          </div>
+          <div class="flex justify-end pt-2">
+            <button type="button" class="whitespace-nowrap px-4 py-2 rounded bg-primary text-on-primary font-label text-label-lg">Cập nhật vai trò</button>
+          </div>
+        </section>
+
+        <!-- Tab 3: Permissions (Active by default) -->
+        <section id="panel-perms" class="bg-surface-card border border-border rounded-md overflow-hidden">
+          <div class="px-5 py-4 border-b border-border flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="font-headline text-headline-sm text-on-surface">Phân quyền chi tiết (Effective Permissions)</h2>
+              <p class="font-body text-body-sm text-on-surface-muted">Phân biệt rõ quyền kế thừa từ vai trò và quyền cấp/thu hồi trực tiếp.</p>
+            </div>
+            <button type="button" class="whitespace-nowrap px-4 py-2 rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md">Lưu thay đổi quyền</button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-subtle border-b border-border">
+                <tr>
+                  <th class="px-4 py-3 font-label text-label-md text-on-surface-muted uppercase">Mã quyền</th>
+                  <th class="px-4 py-3 font-label text-label-md text-on-surface-muted uppercase">Mô tả nghiệp vụ</th>
+                  <th class="px-4 py-3 font-label text-label-md text-on-surface-muted uppercase">Nguồn cấp quyền</th>
+                  <th class="px-4 py-3 font-label text-label-md text-on-surface-muted uppercase">Trạng thái</th>
+                  <th class="px-4 py-3 font-label text-label-md text-on-surface-muted uppercase text-right">Thao tác</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-border">
+                <tr>
+                  <td class="px-4 py-3 font-mono text-mono-sm">STOCK_DOCUMENT_WRITE</td>
+                  <td class="px-4 py-3 text-body-sm">Lập và gửi phiếu nhập / xuất kho</td>
+                  <td class="px-4 py-3"><span class="px-2 py-0.5 rounded bg-surface-subtle text-on-surface font-label text-label-sm">Kế thừa (WAREHOUSE_STAFF)</span></td>
+                  <td class="px-4 py-3"><span class="px-2.5 py-0.5 whitespace-nowrap rounded-full bg-success-container text-on-success-container font-label text-label-sm">Đã cấp</span></td>
+                  <td class="px-4 py-3 text-right"><button type="button" class="whitespace-nowrap px-2.5 py-1 rounded border border-danger/30 text-danger hover:bg-danger-container font-label text-label-sm">Thu hồi</button></td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-mono text-mono-sm">INVENTORY_VIEW</td>
+                  <td class="px-4 py-3 text-body-sm">Tra cứu danh sách và chi tiết tồn kho</td>
+                  <td class="px-4 py-3"><span class="px-2 py-0.5 rounded bg-surface-subtle text-on-surface font-label text-label-sm">Kế thừa (WAREHOUSE_STAFF)</span></td>
+                  <td class="px-4 py-3"><span class="px-2.5 py-0.5 whitespace-nowrap rounded-full bg-success-container text-on-success-container font-label text-label-sm">Đã cấp</span></td>
+                  <td class="px-4 py-3 text-right"><button type="button" class="whitespace-nowrap px-2.5 py-1 rounded border border-danger/30 text-danger hover:bg-danger-container font-label text-label-sm">Thu hồi</button></td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-mono text-mono-sm">STOCKTAKE_WRITE</td>
+                  <td class="px-4 py-3 text-body-sm">Tạo và cập nhật phiếu kiểm kê kho</td>
+                  <td class="px-4 py-3"><span class="px-2 py-0.5 rounded bg-surface-subtle text-on-surface font-label text-label-sm">Kế thừa (WAREHOUSE_STAFF)</span></td>
+                  <td class="px-4 py-3"><span class="px-2.5 py-0.5 whitespace-nowrap rounded-full bg-success-container text-on-success-container font-label text-label-sm">Đã cấp</span></td>
+                  <td class="px-4 py-3 text-right"><button type="button" class="whitespace-nowrap px-2.5 py-1 rounded border border-danger/30 text-danger hover:bg-danger-container font-label text-label-sm">Thu hồi</button></td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-mono text-mono-sm">ALERT_VIEW</td>
+                  <td class="px-4 py-3 text-body-sm">Xem danh sách cảnh báo tồn kho thấp</td>
+                  <td class="px-4 py-3"><span class="px-2 py-0.5 rounded bg-primary-container text-on-primary-container font-label text-label-sm">Cấp trực tiếp</span></td>
+                  <td class="px-4 py-3"><span class="px-2.5 py-0.5 whitespace-nowrap rounded-full bg-success-container text-on-success-container font-label text-label-sm">Đã cấp</span></td>
+                  <td class="px-4 py-3 text-right"><button type="button" class="whitespace-nowrap px-2.5 py-1 rounded border border-danger/30 text-danger hover:bg-danger-container font-label text-label-sm">Thu hồi</button></td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-mono text-mono-sm text-on-surface-muted">PRODUCT_MANAGE</td>
+                  <td class="px-4 py-3 text-body-sm text-on-surface-muted">Thêm, sửa, ngừng sử dụng sản phẩm</td>
+                  <td class="px-4 py-3 text-body-sm text-on-surface-muted">—</td>
+                  <td class="px-4 py-3"><span class="px-2.5 py-0.5 rounded-full bg-surface-subtle text-on-surface-muted font-label text-label-sm">Chưa cấp</span></td>
+                  <td class="px-4 py-3 text-right"><button type="button" class="whitespace-nowrap px-2.5 py-1 rounded border border-primary text-primary hover:bg-primary-container/30 font-label text-label-sm">Cấp quyền</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script>
+    function showTab(t) {
+      ['info','roles','perms'].forEach(k => {
+        document.getElementById('panel-' + k).classList.toggle('hidden', k !== t);
+        document.getElementById('t-' + k).className = k === t
+          ? 'pb-3 border-b-2 border-primary text-primary font-label text-label-lg'
+          : 'pb-3 border-b-2 border-transparent text-on-surface-muted hover:text-on-surface font-label text-label-lg';
+      });
+    }
+  </script>
+
+
+</body></html>

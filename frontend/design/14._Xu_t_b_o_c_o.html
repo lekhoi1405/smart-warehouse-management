@@ -1,0 +1,248 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Xuất báo cáo — Smart Warehouse Management</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="2c1e8901369a53c9===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2563EB',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#1D4ED8',
+        'primary-container': '#DBEAFE',
+        'on-primary-container': '#1E3A8A',
+        'sidebar': '#14233B',
+        'on-sidebar': '#F1F5F9',
+        'sidebar-muted': '#94A3B8',
+        'sidebar-active': '#1E3A5F',
+        'surface': '#F8FAFC',
+        'on-surface': '#1E293B',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#1E293B',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-muted': '#475569',
+        'border': '#E2E8F0',
+        'border-strong': '#CBD5E1',
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#166534',
+        'warning': '#F59E0B',
+        'on-warning': '#1E293B',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#92400E',
+        'danger': '#DC2626',
+        'on-danger': '#FFFFFF',
+        'danger-container': '#FEE2E2',
+        'on-danger-container': '#991B1B',
+        'info': '#0EA5E9',
+        'on-info': '#333333',
+        'info-container': '#E0F2FE',
+        'on-info-container': '#075985',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'headline-sm': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex">
+    <aside id="app-sidebar" class="w-[250px] shrink-0 bg-sidebar text-on-sidebar min-h-screen flex flex-col justify-between border-r border-sidebar-active hidden lg:flex">
+      <div class="flex flex-col">
+        <div class="h-16 px-5 flex items-center gap-3 border-b border-sidebar-active">
+          <div class="w-8 h-8 rounded bg-primary flex items-center justify-center text-on-primary shrink-0"><span class="material-symbols-outlined text-[20px]">warehouse</span></div>
+          <div><p class="font-label text-label-lg text-on-sidebar">Smart Warehouse</p><p class="font-label text-label-sm text-sidebar-muted">WMS v2.4</p></div>
+        </div>
+        <nav class="p-3 flex flex-col gap-5" aria-label="Điều hướng chính">
+          <div class="flex flex-col gap-1">
+            <span class="px-3 py-1 font-label text-label-sm text-sidebar-muted uppercase">Tổng quan</span>
+            <a href="../02-dashboard/TongQuan.html" class="flex items-center gap-3 px-3 py-2 rounded text-sidebar-muted hover:bg-sidebar-active/60 hover:text-on-sidebar font-label text-label-lg"><span class="material-symbols-outlined text-[20px]">dashboard</span><span>Tổng quan</span></a>
+          </div>
+          <div class="flex flex-col gap-1">
+            <span class="px-3 py-1 font-label text-label-sm text-sidebar-muted uppercase">Thống kê và báo cáo</span>
+            <a href="../12-movement-statistics/ThongKeNhapXuat.html" class="flex items-center gap-3 px-3 py-2 rounded text-sidebar-muted hover:bg-sidebar-active/60 hover:text-on-sidebar font-label text-label-lg"><span class="material-symbols-outlined text-[20px]">bar_chart</span><span>Thống kê nhập - xuất</span></a>
+            <a href="../13-closing-stock/TonKhoCuoiKy.html" class="flex items-center gap-3 px-3 py-2 rounded text-sidebar-muted hover:bg-sidebar-active/60 hover:text-on-sidebar font-label text-label-lg"><span class="material-symbols-outlined text-[20px]">inventory</span><span>Tồn kho cuối kỳ</span></a>
+            <a href="../14-report-export/XuatBaoCao.html" class="flex items-center gap-3 px-3 py-2 rounded bg-sidebar-active text-on-sidebar font-label text-label-lg"><span class="material-symbols-outlined text-[20px]">download</span><span>Xuất báo cáo</span></a>
+          </div>
+        </nav>
+      </div>
+    </aside>
+
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="h-16 bg-surface-card border-b border-border px-6 flex items-center justify-between gap-4 sticky top-0 z-20">
+        <div class="flex items-center gap-3">
+          <button type="button" onclick="document.getElementById(&#39;app-sidebar&#39;).classList.toggle(&#39;hidden&#39;)" aria-label="Thu gọn" class="whitespace-nowrap p-2 rounded text-on-surface-muted hover:bg-surface-subtle"><span class="material-symbols-outlined text-[20px]">menu</span></button>
+          <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-body-sm">
+            <span class="text-on-surface-muted">Thống kê và báo cáo</span><span class="text-on-surface-muted">/</span><span class="font-medium text-on-surface">Xuất báo cáo</span>
+          </nav>
+        </div>
+        <div class="flex items-center gap-3 pl-3 border-l border-border">
+          <div class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-label text-label-md font-semibold">MT</div>
+          <div class="hidden sm:flex flex-col"><span class="font-label text-label-md text-on-surface">Nguyễn Minh Tuấn</span><span class="font-label text-label-sm text-on-surface-muted">Quản lý kho</span></div>
+        </div>
+      </header>
+
+      <main class="p-6 flex flex-col gap-6 max-w-5xl">
+        <div>
+          <h1 class="font-headline text-headline-lg text-on-surface">Xuất báo cáo</h1>
+          <p class="font-body text-body-md text-on-surface-muted">Chọn loại báo cáo, tham số kỳ và định dạng tệp được hệ thống hỗ trợ (CSV hoặc JSON).</p>
+        </div>
+
+        <section class="bg-surface-card border border-border rounded-md p-6 flex flex-col gap-5">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-on-surface">Loại báo cáo</span>
+              <select id="rep-type" onchange="updatePreview()" class="px-3 py-2 rounded border border-border text-body-md focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+                <option value="MOVEMENT">Thống kê nhập - xuất</option>
+                <option value="CLOSING">Tồn kho cuối kỳ</option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-on-surface">Định dạng xuất</span>
+              <select id="rep-format" onchange="updatePreview()" class="px-3 py-2 rounded border border-border text-body-md focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+                <option value="CSV">CSV (.csv — UTF-8)</option>
+                <option value="JSON">JSON (.json)</option>
+              </select>
+            </label>
+          </div>
+
+          <div id="movement-params" class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2 border-t border-border">
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-on-surface">Nhóm theo</span>
+              <select class="px-3 py-2 rounded border border-border text-body-md"><option>MONTH</option><option>DAY</option><option>YEAR</option></select>
+            </label>
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-on-surface">Từ ngày</span>
+              <input type="text" value="01/07/2026" class="px-3 py-2 rounded border border-border text-body-md tabular-nums">
+            </label>
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-on-surface">Đến ngày</span>
+              <input type="text" value="03/12/2026" class="px-3 py-2 rounded border border-border text-body-md tabular-nums">
+            </label>
+          </div>
+
+          <div id="closing-params" class="hidden grid grid-cols-1 md:grid-cols-3 gap-4 pt-2 border-t border-border">
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-on-surface">Loại kỳ</span>
+              <select class="px-3 py-2 rounded border border-border text-body-md"><option>MONTH</option><option>YEAR</option></select>
+            </label>
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-on-surface">Năm</span>
+              <input type="number" value="2026" class="px-3 py-2 rounded border border-border text-body-md tabular-nums">
+            </label>
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-on-surface">Tháng</span>
+              <input type="number" value="11" min="1" max="12" class="px-3 py-2 rounded border border-border text-body-md tabular-nums">
+            </label>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-end gap-3 pt-2">
+            <button type="button" onclick="updatePreview()" class="whitespace-nowrap px-4 py-2 rounded border border-border text-on-surface hover:bg-surface-subtle font-label text-label-lg">Xem trước dữ liệu</button>
+            <button type="button" onclick="document.getElementById(&#39;export-toast&#39;).classList.remove(&#39;hidden&#39;)" class="whitespace-nowrap inline-flex items-center gap-2 px-5 py-2 rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg">
+              <span class="material-symbols-outlined text-[18px]">download</span>
+              <span>Xuất báo cáo &amp; Tải xuống</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Success Feedback -->
+        <div id="export-toast" class="hidden rounded p-3.5 bg-success-container border border-success/30 text-on-success-container flex items-center justify-between">
+          <span class="font-body text-body-sm font-medium">Đã tạo dữ liệu báo cáo thành công. Sẵn sàng tải xuống từ API `/api/reports/export`.</span>
+          <button type="button" onclick="this.parentElement.classList.add(&#39;hidden&#39;)" class="whitespace-nowrap text-on-success-container"><span class="material-symbols-outlined text-[18px]">close</span></button>
+        </div>
+
+        <!-- Preview Box -->
+        <section class="bg-surface-card border border-border rounded-md overflow-hidden">
+          <div class="px-5 py-3 bg-surface-subtle border-b border-border flex items-center justify-between">
+            <span class="font-label text-label-md text-on-surface">Xem trước nội dung tệp xuất</span>
+            <span id="preview-fmt-badge" class="font-mono text-label-sm px-2 py-0.5 rounded bg-primary-container text-on-primary-container">CSV</span>
+          </div>
+          <pre id="preview-code" class="p-5 font-mono text-mono-sm text-on-surface overflow-x-auto bg-surface">ky_thong_ke,tong_nhap,tong_xuat
+12/2026,1140,740
+11/2026,4130,2970
+10/2026,3780,2980
+09/2026,3120,3210</pre>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script>
+    function updatePreview() {
+      const t = document.getElementById('rep-type').value;
+      const f = document.getElementById('rep-format').value;
+      document.getElementById('movement-params').classList.toggle('hidden', t !== 'MOVEMENT');
+      document.getElementById('closing-params').classList.toggle('hidden', t !== 'CLOSING');
+      document.getElementById('preview-fmt-badge').textContent = f;
+      const pre = document.getElementById('preview-code');
+      if (t === 'MOVEMENT' && f === 'CSV') {
+        pre.textContent = 'ky_thong_ke,tong_nhap,tong_xuat\n12/2026,1140,740\n11/2026,4130,2970\n10/2026,3780,2980';
+      } else if (t === 'MOVEMENT' && f === 'JSON') {
+        pre.textContent = '[\n  { "period": "12/2026", "totalImport": 1140, "totalExport": 740 },\n  { "period": "11/2026", "totalImport": 4130, "totalExport": 2970 }\n]';
+      } else if (t === 'CLOSING' && f === 'CSV') {
+        pre.textContent = 'ma_san_pham,ten_san_pham,don_vi_tinh,ton_cuoi_ky\nSP-001,"Thùng carton 5 lớp 60x40x40",Cái,1180\nSP-002,"Băng keo trong 48mm x 100y",Cuộn,62';
+      } else {
+        pre.textContent = '[\n  { "productCode": "SP-001", "productName": "Thùng carton 5 lớp 60x40x40", "unit": "Cái", "closingStock": 1180 },\n  { "productCode": "SP-002", "productName": "Băng keo trong 48mm x 100y", "unit": "Cuộn", "closingStock": 62 }\n]';
+      }
+    }
+  </script>
+
+
+</body></html>

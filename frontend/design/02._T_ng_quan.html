@@ -1,0 +1,561 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tổng quan — Smart Warehouse Management</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="2c1e8901369a53c9===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2563EB',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#1D4ED8',
+        'primary-container': '#DBEAFE',
+        'on-primary-container': '#1E3A8A',
+        'sidebar': '#14233B',
+        'on-sidebar': '#F1F5F9',
+        'sidebar-muted': '#94A3B8',
+        'sidebar-active': '#1E3A5F',
+        'surface': '#F8FAFC',
+        'on-surface': '#1E293B',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#1E293B',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-muted': '#475569',
+        'border': '#E2E8F0',
+        'border-strong': '#CBD5E1',
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#166534',
+        'warning': '#F59E0B',
+        'on-warning': '#1E293B',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#92400E',
+        'danger': '#DC2626',
+        'on-danger': '#FFFFFF',
+        'danger-container': '#FEE2E2',
+        'on-danger-container': '#991B1B',
+        'info': '#0EA5E9',
+        'on-info': '#333333',
+        'info-container': '#E0F2FE',
+        'on-info-container': '#075985',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'headline-sm': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex">
+    <!-- Persistent Dark Navy Sidebar -->
+    <aside id="app-sidebar" class="w-[250px] shrink-0 bg-sidebar text-on-sidebar min-h-screen flex flex-col justify-between border-r border-sidebar-active hidden lg:flex">
+      <div class="flex flex-col">
+        <div class="h-16 px-5 flex items-center gap-3 border-b border-sidebar-active">
+          <div class="w-8 h-8 rounded bg-primary flex items-center justify-center text-on-primary shrink-0">
+            <span class="material-symbols-outlined text-[20px]">warehouse</span>
+          </div>
+          <div class="min-w-0">
+            <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-sidebar truncate">Smart Warehouse</p>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-sidebar-muted truncate">WMS v2.4</p>
+          </div>
+        </div>
+
+        <nav class="p-3 flex flex-col gap-5" aria-label="Điều hướng chính">
+          <div class="flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="px-3 py-1 font-label text-label-sm text-sidebar-muted uppercase">Tổng quan</span>
+            <a href="../02-dashboard/TongQuan.html" class="flex items-center gap-3 px-3 py-2 rounded bg-sidebar-active text-on-sidebar font-label text-label-lg">
+              <span class="material-symbols-outlined text-[20px]">dashboard</span>
+              <span>Tổng quan</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="px-3 py-1 font-label text-label-sm text-sidebar-muted uppercase">Quản lý kho</span>
+            <a href="../06-stock-documents/QuanLyPhieuNhapXuat.html" class="flex items-center gap-3 px-3 py-2 rounded text-sidebar-muted hover:bg-sidebar-active/60 hover:text-on-sidebar font-label text-label-lg transition-colors">
+              <span class="material-symbols-outlined text-[20px]">receipt_long</span>
+              <span>Chứng từ nhập / xuất</span>
+            </a>
+            <a href="../03-inventory/QuanLyTonKho.html" class="flex items-center gap-3 px-3 py-2 rounded text-sidebar-muted hover:bg-sidebar-active/60 hover:text-on-sidebar font-label text-label-lg transition-colors">
+              <span class="material-symbols-outlined text-[20px]">inventory_2</span>
+              <span>Quản lý tồn kho</span>
+            </a>
+            <a href="../09-stocktaking/KiemKeKho.html" class="flex items-center gap-3 px-3 py-2 rounded text-sidebar-muted hover:bg-sidebar-active/60 hover:text-on-sidebar font-label text-label-lg transition-colors">
+              <span class="material-symbols-outlined text-[20px]">fact_check</span>
+              <span>Kiểm kê kho</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="px-3 py-1 font-label text-label-sm text-sidebar-muted uppercase">Danh mục</span>
+            <a href="../04-products/QuanLySanPham.html" class="flex items-center gap-3 px-3 py-2 rounded text-sidebar-muted hover:bg-sidebar-active/60 hover:text-on-sidebar font-label text-label-lg transition-colors">
+              <span class="material-symbols-outlined text-[20px]">package_2</span>
+              <span>Sản phẩm</span>
+            </a>
+            <a href="../05-suppliers/QuanLyNhaCungCap.html" class="flex items-center gap-3 px-3 py-2 rounded text-sidebar-muted hover:bg-sidebar-active/60 hover:text-on-sidebar font-label text-label-lg transition-colors">
+              <span class="material-symbols-outlined text-[20px]">local_shipping</span>
+              <span>Nhà cung cấp</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="px-3 py-1 font-label text-label-sm text-sidebar-muted uppercase">Giám sát</span>
+            <a href="../11-low-stock-alerts/CanhBaoTonKhoThap.html" class="flex items-center justify-between px-3 py-2 rounded text-sidebar-muted hover:bg-sidebar-active/60 hover:text-on-sidebar font-label text-label-lg transition-colors">
+              <span class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-[20px]">notifications_active</span>
+                <span>Cảnh báo tồn kho thấp</span>
+              </span>
+              <span class="px-1.5 py-0.5 rounded-full bg-danger text-on-danger text-label-sm font-label">4</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="px-3 py-1 font-label text-label-sm text-sidebar-muted uppercase">Thống kê và báo cáo</span>
+            <a href="../12-movement-statistics/ThongKeNhapXuat.html" class="flex items-center gap-3 px-3 py-2 rounded text-sidebar-muted hover:bg-sidebar-active/60 hover:text-on-sidebar font-label text-label-lg transition-colors">
+              <span class="material-symbols-outlined text-[20px]">bar_chart</span>
+              <span>Thống kê nhập - xuất</span>
+            </a>
+            <a href="../13-closing-stock/TonKhoCuoiKy.html" class="flex items-center gap-3 px-3 py-2 rounded text-sidebar-muted hover:bg-sidebar-active/60 hover:text-on-sidebar font-label text-label-lg transition-colors">
+              <span class="material-symbols-outlined text-[20px]">inventory</span>
+              <span>Tồn kho cuối kỳ</span>
+            </a>
+            <a href="../14-report-export/XuatBaoCao.html" class="flex items-center gap-3 px-3 py-2 rounded text-sidebar-muted hover:bg-sidebar-active/60 hover:text-on-sidebar font-label text-label-lg transition-colors">
+              <span class="material-symbols-outlined text-[20px]">download</span>
+              <span>Xuất báo cáo</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+
+      <div class="p-3 border-t border-sidebar-active">
+        <a href="../15-user-accounts/QuanLyTaiKhoan.html" class="flex items-center gap-3 px-3 py-2 rounded text-sidebar-muted hover:bg-sidebar-active/60 hover:text-on-sidebar font-label text-label-md transition-colors">
+          <span class="material-symbols-outlined text-[18px]">admin_panel_settings</span>
+          <span>Chuyển sang cổng Admin</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Wrapper -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Navigation Bar (64px) -->
+      <header class="h-16 bg-surface-card border-b border-border px-6 flex items-center justify-between gap-4 sticky top-0 z-20">
+        <div class="flex items-center gap-3">
+          <button type="button" onclick="document.getElementById(&#39;app-sidebar&#39;).classList.toggle(&#39;hidden&#39;)" aria-label="Thu gọn hoặc mở thanh điều hướng" class="whitespace-nowrap p-2 rounded text-on-surface-muted hover:bg-surface-subtle hover:text-on-surface">
+            <span class="material-symbols-outlined text-[20px]">menu</span>
+          </button>
+          <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-body-sm">
+            <span class="text-on-surface-muted">Hệ thống kho</span>
+            <span class="text-on-surface-muted">/</span>
+            <span class="font-medium text-on-surface">Tổng quan</span>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-4">
+          <div class="hidden md:flex items-center relative">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-muted absolute left-3">search</span>
+            <input type="search" placeholder="Tra cứu nhanh mã SP, chứng từ..." class="w-64 pl-9 pr-3 py-1.5 rounded border border-border bg-surface text-body-sm focus:border-primary focus:ring-1 focus:ring-primary focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+
+          <a href="../11-low-stock-alerts/CanhBaoTonKhoThap.html" aria-label="Cảnh báo tồn kho" class="relative p-2 rounded text-on-surface-muted hover:bg-surface-subtle hover:text-on-surface">
+            <span class="material-symbols-outlined text-[22px]">notifications</span>
+            <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-danger"></span>
+          </a>
+
+          <div class="flex items-center gap-3 pl-3 border-l border-border">
+            <div class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-label text-label-md font-semibold">MT</div>
+            <div class="hidden sm:flex flex-col">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Nguyễn Minh Tuấn</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Quản lý kho</span>
+            </div>
+            <a href="../01-login/DangNhap.html" title="Đăng xuất" class="p-1.5 rounded text-on-surface-muted hover:bg-danger-container hover:text-danger transition-colors">
+              <span class="material-symbols-outlined text-[18px]">logout</span>
+            </a>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content Area (24px padding) -->
+      <main class="p-6 flex flex-col gap-6">
+        <!-- Greeting Header -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Xin chào, Nguyễn Minh Tuấn</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Tình hình hoạt động kho hàng • Ngày 03/12/2026</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <a href="../07-stock-document-form/LapPhieuNhapXuat.html?type=IMPORT" class="inline-flex items-center gap-2 px-4 py-2 rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg">
+              <span class="material-symbols-outlined text-[18px]">add_box</span>
+              <span>Lập phiếu nhập</span>
+            </a>
+            <a href="../07-stock-document-form/LapPhieuNhapXuat.html?type=EXPORT" class="inline-flex items-center gap-2 px-4 py-2 rounded bg-surface-card border border-border text-on-surface hover:bg-surface-subtle font-label text-label-lg">
+              <span class="material-symbols-outlined text-[18px]">outbox</span>
+              <span>Lập phiếu xuất</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 4 Summary KPI Cards -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6" aria-label="Chỉ số tổng quan">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card border border-border rounded-md p-5 flex flex-col gap-3">
+            <header class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Tổng sản phẩm</span>
+              <span class="w-9 h-9 rounded bg-primary-container text-on-primary-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-[20px]">package_2</span>
+              </span>
+            </header>
+            <div class="flex items-baseline justify-between">
+              <p data-design-text-token="display-lg" class="font-display text-display-lg text-on-surface tabular-nums">148</p>
+              <span class="font-body text-body-sm text-on-surface-muted">Danh mục đang theo dõi</span>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card border border-border rounded-md p-5 flex flex-col gap-3">
+            <header class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Tổng số lượng tồn kho</span>
+              <span class="w-9 h-9 rounded bg-success-container text-on-success-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-[20px]">inventory_2</span>
+              </span>
+            </header>
+            <div class="flex items-baseline justify-between">
+              <p data-design-text-token="display-lg" class="font-display text-display-lg text-on-surface tabular-nums">24.680</p>
+              <span class="font-body text-body-sm text-on-success-container font-medium">Đơn vị lưu kho</span>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card border border-border rounded-md p-5 flex flex-col gap-3">
+            <header class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Sản phẩm tồn kho thấp</span>
+              <span class="w-9 h-9 rounded bg-warning-container text-on-warning-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-[20px]">warning</span>
+              </span>
+            </header>
+            <div class="flex items-baseline justify-between">
+              <p data-design-text-token="display-lg" class="font-display text-display-lg text-on-warning-container tabular-nums">12</p>
+              <span class="font-body text-body-sm text-danger font-medium">3 sản phẩm hết hàng</span>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card border border-border rounded-md p-5 flex flex-col gap-3">
+            <header class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Phiếu đang chờ xử lý</span>
+              <span class="w-9 h-9 rounded bg-info-container text-on-info-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-[20px]">pending_actions</span>
+              </span>
+            </header>
+            <div class="flex items-baseline justify-between">
+              <p data-design-text-token="display-lg" class="font-display text-display-lg text-on-surface tabular-nums">5</p>
+              <span class="font-body text-body-sm text-on-surface-muted">3 nhập kho • 2 xuất kho</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- Inventory Overview & Stock Movement Overview -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Inventory Overview -->
+          <div class="lg:col-span-5 bg-surface-card border border-border rounded-md p-5 flex flex-col justify-between gap-5">
+            <div class="flex items-center justify-between">
+              <div>
+                <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Phân bố trạng thái tồn kho</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Tổng hợp trên 148 sản phẩm hiện hành</p>
+              </div>
+              <a href="../03-inventory/QuanLyTonKho.html" class="font-label text-label-md text-primary hover:underline">Xem tồn kho</a>
+            </div>
+
+            <!-- Horizontal Distribution Bar -->
+            <div class="w-full h-4 rounded-full bg-surface-subtle overflow-hidden flex">
+              <div class="bg-success h-full" style="width: 89.8%" title="Bình thường: 133"></div>
+              <div class="bg-warning h-full" style="width: 8.1%" title="Tồn kho thấp: 12"></div>
+              <div class="bg-danger h-full" style="width: 2.1%" title="Hết hàng: 3"></div>
+            </div>
+
+            <div class="flex flex-col gap-3">
+              <div class="flex items-center justify-between p-3 rounded bg-surface border border-border">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-3 h-3 rounded-full bg-success"></span>
+                  <span class="font-label text-label-lg text-on-surface">Bình thường (NORMAL)</span>
+                </div>
+                <span class="font-label text-label-lg text-on-surface tabular-nums">133 sản phẩm (89,8%)</span>
+              </div>
+              <div class="flex items-center justify-between p-3 rounded bg-surface border border-border">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-3 h-3 rounded-full bg-warning"></span>
+                  <span class="font-label text-label-lg text-on-surface">Tồn kho thấp (LOW)</span>
+                </div>
+                <span class="font-label text-label-lg text-on-warning-container tabular-nums">12 sản phẩm (8,1%)</span>
+              </div>
+              <div class="flex items-center justify-between p-3 rounded bg-surface border border-border">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-3 h-3 rounded-full bg-danger"></span>
+                  <span class="font-label text-label-lg text-on-surface">Hết hàng (OUT_OF_STOCK)</span>
+                </div>
+                <span class="font-label text-label-lg text-danger tabular-nums">3 sản phẩm (2,1%)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stock Movement Overview -->
+          <div class="lg:col-span-7 bg-surface-card border border-border rounded-md p-5 flex flex-col justify-between gap-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Biến động nhập - xuất kho</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Số lượng hàng hóa theo chứng từ đã hoàn tất (7 ngày qua)</p>
+              </div>
+              <div class="flex items-center gap-4">
+                <span class="inline-flex items-center gap-1.5 font-label text-label-md text-on-surface">
+                  <span class="w-3 h-3 rounded-sm bg-primary"></span> Nhập kho
+                </span>
+                <span class="inline-flex items-center gap-1.5 font-label text-label-md text-on-surface">
+                  <span class="w-3 h-3 rounded-sm bg-info"></span> Xuất kho
+                </span>
+              </div>
+            </div>
+
+            <!-- Bar Chart Visualization -->
+            <div class="grid grid-cols-7 gap-3 items-end h-48 pt-4 border-b border-border pb-2">
+              <div class="flex flex-col items-center gap-2 h-full justify-end">
+                <div class="flex items-end gap-1 w-full justify-center h-36">
+                  <div class="w-4 bg-primary rounded-t" style="height: 70%" title="Nhập: 840"></div>
+                  <div class="w-4 bg-info rounded-t" style="height: 45%" title="Xuất: 540"></div>
+                </div>
+                <span class="font-label text-label-sm text-on-surface-muted tabular-nums">27/11</span>
+              </div>
+              <div class="flex flex-col items-center gap-2 h-full justify-end">
+                <div class="flex items-end gap-1 w-full justify-center h-36">
+                  <div class="w-4 bg-primary rounded-t" style="height: 55%" title="Nhập: 660"></div>
+                  <div class="w-4 bg-info rounded-t" style="height: 65%" title="Xuất: 780"></div>
+                </div>
+                <span class="font-label text-label-sm text-on-surface-muted tabular-nums">28/11</span>
+              </div>
+              <div class="flex flex-col items-center gap-2 h-full justify-end">
+                <div class="flex items-end gap-1 w-full justify-center h-36">
+                  <div class="w-4 bg-primary rounded-t" style="height: 90%" title="Nhập: 1.080"></div>
+                  <div class="w-4 bg-info rounded-t" style="height: 50%" title="Xuất: 600"></div>
+                </div>
+                <span class="font-label text-label-sm text-on-surface-muted tabular-nums">29/11</span>
+              </div>
+              <div class="flex flex-col items-center gap-2 h-full justify-end">
+                <div class="flex items-end gap-1 w-full justify-center h-36">
+                  <div class="w-4 bg-primary rounded-t" style="height: 30%" title="Nhập: 360"></div>
+                  <div class="w-4 bg-info rounded-t" style="height: 40%" title="Xuất: 480"></div>
+                </div>
+                <span class="font-label text-label-sm text-on-surface-muted tabular-nums">30/11</span>
+              </div>
+              <div class="flex flex-col items-center gap-2 h-full justify-end">
+                <div class="flex items-end gap-1 w-full justify-center h-36">
+                  <div class="w-4 bg-primary rounded-t" style="height: 85%" title="Nhập: 1.020"></div>
+                  <div class="w-4 bg-info rounded-t" style="height: 75%" title="Xuất: 900"></div>
+                </div>
+                <span class="font-label text-label-sm text-on-surface-muted tabular-nums">01/12</span>
+              </div>
+              <div class="flex flex-col items-center gap-2 h-full justify-end">
+                <div class="flex items-end gap-1 w-full justify-center h-36">
+                  <div class="w-4 bg-primary rounded-t" style="height: 60%" title="Nhập: 720"></div>
+                  <div class="w-4 bg-info rounded-t" style="height: 80%" title="Xuất: 960"></div>
+                </div>
+                <span class="font-label text-label-sm text-on-surface-muted tabular-nums">02/12</span>
+              </div>
+              <div class="flex flex-col items-center gap-2 h-full justify-end">
+                <div class="flex items-end gap-1 w-full justify-center h-36">
+                  <div class="w-4 bg-primary rounded-t" style="height: 95%" title="Nhập: 1.140"></div>
+                  <div class="w-4 bg-info rounded-t" style="height: 62%" title="Xuất: 740"></div>
+                </div>
+                <span class="font-label text-label-sm text-on-surface font-semibold tabular-nums">03/12</span>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between text-body-sm">
+              <span class="text-on-surface-muted">Tổng 7 ngày: <strong class="text-on-surface tabular-nums">5.820</strong> nhập • <strong class="text-on-surface tabular-nums">5.000</strong> xuất</span>
+              <a href="../12-movement-statistics/ThongKeNhapXuat.html" class="font-label text-label-md text-primary hover:underline">Xem thống kê chi tiết</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Quick Actions -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4" aria-label="Thao tác nhanh">
+          <a href="../07-stock-document-form/LapPhieuNhapXuat.html?type=IMPORT" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface-card border border-border rounded-md p-4 flex items-center gap-3.5 hover:border-primary transition-colors">
+            <span class="w-10 h-10 rounded bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]">add_box</span>
+            </span>
+            <div>
+              <h3 class="font-label text-label-lg text-on-surface">Lập phiếu nhập</h3>
+              <p class="font-body text-body-sm text-on-surface-muted">Nhập hàng từ nhà cung cấp</p>
+            </div>
+          </a>
+          <a href="../07-stock-document-form/LapPhieuNhapXuat.html?type=EXPORT" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface-card border border-border rounded-md p-4 flex items-center gap-3.5 hover:border-primary transition-colors">
+            <span class="w-10 h-10 rounded bg-info-container text-on-info-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]">outbox</span>
+            </span>
+            <div>
+              <h3 class="font-label text-label-lg text-on-surface">Lập phiếu xuất</h3>
+              <p class="font-body text-body-sm text-on-surface-muted">Xuất kho theo nhu cầu nội bộ</p>
+            </div>
+          </a>
+          <a href="../03-inventory/QuanLyTonKho.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface-card border border-border rounded-md p-4 flex items-center gap-3.5 hover:border-primary transition-colors">
+            <span class="w-10 h-10 rounded bg-success-container text-on-success-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]">manage_search</span>
+            </span>
+            <div>
+              <h3 class="font-label text-label-lg text-on-surface">Tra cứu tồn kho</h3>
+              <p class="font-body text-body-sm text-on-surface-muted">Kiểm tra số lượng khả dụng</p>
+            </div>
+          </a>
+          <a href="../10-stocktake-form/LapPhieuKiemKe.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface-card border border-border rounded-md p-4 flex items-center gap-3.5 hover:border-primary transition-colors">
+            <span class="w-10 h-10 rounded bg-warning-container text-on-warning-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]">fact_check</span>
+            </span>
+            <div>
+              <h3 class="font-label text-label-lg text-on-surface">Tạo phiếu kiểm kê</h3>
+              <p class="font-body text-body-sm text-on-surface-muted">Đối chiếu thực tế và hệ thống</p>
+            </div>
+          </a>
+        </section>
+
+        <!-- Low Stock Alerts & Recent Stock Documents -->
+        <section class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+          <!-- Low Stock Alerts -->
+          <div class="xl:col-span-5 bg-surface-card border border-border rounded-md overflow-hidden flex flex-col">
+            <div class="px-5 py-4 border-b border-border flex items-center justify-between">
+              <h2 class="font-headline text-headline-sm text-on-surface">Cảnh báo tồn kho gần đây</h2>
+              <a href="../11-low-stock-alerts/CanhBaoTonKhoThap.html" class="font-label text-label-md text-primary hover:underline">Xem tất cả</a>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-surface-subtle border-b border-border">
+                  <tr>
+                    <th class="px-4 py-2.5 font-label text-label-md text-on-surface-muted">Mã SP</th>
+                    <th class="px-4 py-2.5 font-label text-label-md text-on-surface-muted">Tên sản phẩm</th>
+                    <th class="px-4 py-2.5 font-label text-label-md text-on-surface-muted text-right">Hiện tại / Ngưỡng</th>
+                    <th class="px-4 py-2.5 font-label text-label-md text-on-surface-muted">Trạng thái</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-border">
+                  <tr class="hover:bg-surface">
+                    <td class="px-4 py-3 font-mono text-mono-sm text-on-surface">SP-003</td>
+                    <td class="px-4 py-3 text-body-sm text-on-surface">Màng PE quấn pallet 50cm</td>
+                    <td class="px-4 py-3 text-body-sm text-right tabular-nums"><span class="text-danger font-semibold">0</span> / 50</td>
+                    <td class="px-4 py-3"><span class="px-2 py-0.5 whitespace-nowrap rounded-full bg-danger-container text-on-danger-container font-label text-label-sm">Mới</span></td>
+                  </tr>
+                  <tr class="hover:bg-surface">
+                    <td class="px-4 py-3 font-mono text-mono-sm text-on-surface">SP-002</td>
+                    <td class="px-4 py-3 text-body-sm text-on-surface">Băng keo trong 48mm x 100y</td>
+                    <td class="px-4 py-3 text-body-sm text-right tabular-nums"><span class="text-on-warning-container font-semibold">45</span> / 100</td>
+                    <td class="px-4 py-3"><span class="px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Đã đọc</span></td>
+                  </tr>
+                  <tr class="hover:bg-surface">
+                    <td class="px-4 py-3 font-mono text-mono-sm text-on-surface">SP-005</td>
+                    <td class="px-4 py-3 text-body-sm text-on-surface">Tem nhãn mã vạch 100x150mm</td>
+                    <td class="px-4 py-3 text-body-sm text-right tabular-nums"><span class="text-on-warning-container font-semibold">18</span> / 30</td>
+                    <td class="px-4 py-3"><span class="px-2 py-0.5 whitespace-nowrap rounded-full bg-info-container text-on-info-container font-label text-label-sm">Đang xử lý</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Recent Stock Documents -->
+          <div class="xl:col-span-7 bg-surface-card border border-border rounded-md overflow-hidden flex flex-col">
+            <div class="px-5 py-4 border-b border-border flex items-center justify-between">
+              <h2 class="font-headline text-headline-sm text-on-surface">Chứng từ nhập / xuất gần đây</h2>
+              <a href="../06-stock-documents/QuanLyPhieuNhapXuat.html" class="font-label text-label-md text-primary hover:underline">Xem tất cả</a>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-surface-subtle border-b border-border">
+                  <tr>
+                    <th class="px-4 py-2.5 font-label text-label-md text-on-surface-muted">Mã chứng từ</th>
+                    <th class="px-4 py-2.5 font-label text-label-md text-on-surface-muted">Loại</th>
+                    <th class="px-4 py-2.5 font-label text-label-md text-on-surface-muted">Ngày chứng từ</th>
+                    <th class="px-4 py-2.5 font-label text-label-md text-on-surface-muted">Người tạo</th>
+                    <th class="px-4 py-2.5 font-label text-label-md text-on-surface-muted">Trạng thái</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-border">
+                  <tr class="hover:bg-surface">
+                    <td class="px-4 py-3 font-mono text-mono-sm text-primary"><a href="../08-stock-document-detail/ChiTietPhieuNhapXuat.html" class="hover:underline">PN-2026-0142</a></td>
+                    <td class="px-4 py-3 text-body-sm text-on-surface">Nhập kho</td>
+                    <td class="px-4 py-3 text-body-sm text-on-surface tabular-nums">03/12/2026</td>
+                    <td class="px-4 py-3 text-body-sm text-on-surface">Lê Hoàng Nam</td>
+                    <td class="px-4 py-3"><span class="px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-md">Chờ xác nhận</span></td>
+                  </tr>
+                  <tr class="hover:bg-surface">
+                    <td class="px-4 py-3 font-mono text-mono-sm text-primary"><a href="../08-stock-document-detail/ChiTietPhieuNhapXuat.html" class="hover:underline">PX-2026-0089</a></td>
+                    <td class="px-4 py-3 text-body-sm text-on-surface">Xuất kho</td>
+                    <td class="px-4 py-3 text-body-sm text-on-surface tabular-nums">03/12/2026</td>
+                    <td class="px-4 py-3 text-body-sm text-on-surface">Nguyễn Minh Tuấn</td>
+                    <td class="px-4 py-3"><span class="px-2.5 py-0.5 whitespace-nowrap rounded-full bg-success-container text-on-success-container font-label text-label-md">Hoàn tất</span></td>
+                  </tr>
+                  <tr class="hover:bg-surface">
+                    <td class="px-4 py-3 font-mono text-mono-sm text-primary"><a href="../08-stock-document-detail/ChiTietPhieuNhapXuat.html" class="hover:underline">PN-2026-0141</a></td>
+                    <td class="px-4 py-3 text-body-sm text-on-surface">Nhập kho</td>
+                    <td class="px-4 py-3 text-body-sm text-on-surface tabular-nums">02/12/2026</td>
+                    <td class="px-4 py-3 text-body-sm text-on-surface">Lê Hoàng Nam</td>
+                    <td class="px-4 py-3"><span class="px-2.5 py-0.5 whitespace-nowrap rounded-full bg-success-container text-on-success-container font-label text-label-md">Hoàn tất</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>
