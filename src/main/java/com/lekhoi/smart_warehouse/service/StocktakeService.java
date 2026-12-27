@@ -181,6 +181,8 @@ public class StocktakeService {
 
             int before = inventory.getQuantityOnHand();
             int actual = detail.getQuantityActual();
+
+//            UTD-02
             int difference = Math.subtractExact(before, actual);
 
             if (difference != detail.getQuantityDifference()) {

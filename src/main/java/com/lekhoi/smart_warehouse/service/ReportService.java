@@ -47,6 +47,7 @@ public class ReportService {
                 .append(row.exported()).append("\r\n");
         }
 
+        // UTD-09
         csv.append("TOTAL,").append(report.totalExported()).append(",").append(report.totalExported()).append("\r\n");
 
         return toCsv(csv.toString(), name);

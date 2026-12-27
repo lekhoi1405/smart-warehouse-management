@@ -67,6 +67,8 @@ type Raw = Record<string, any>;
 
 const asId = (value: unknown) => String(value ?? '');
 const formatDate = (value?: string) => value ? new Date(`${value.slice(0, 10)}T00:00:00`).toLocaleDateString('en-GB') : '';
+// Backend trả thời điểm theo UTC; đổi sang ngày Việt Nam (YYYY-MM-DD) để khớp với trang Thống kê.
+const toVnIsoDate = (value?: string) => value ? new Date(value).toLocaleDateString('en-CA', { timeZone: 'Asia/Ho_Chi_Minh' }) : '';
 const formatTimestamp = (value?: string) => value ? new Date(value).toLocaleString('en-GB', { timeZone: 'Asia/Ho_Chi_Minh' }) : '';
 
 function mapAccount(raw: Raw): UserAccount {
@@ -118,6 +120,20 @@ function mapStocktake(raw: Raw): StocktakeSlip {
 
 function mapAlert(raw: Raw): LowStockAlert {
   return { id: asId(raw.id), productId: asId(raw.productId), qtyAtAlert: raw.quantityAtAlert ?? 0, thresholdAtAlert: raw.thresholdAtAlert ?? 0, status: raw.status ?? 'NEW', createdAt: formatTimestamp(raw.createdAt), archived: Boolean(raw.archived) };
+}
+
+// Backend giới hạn 100 dòng mỗi trang nên phải tải lần lượt đến hết.
+async function fetchAllPages(path: string): Promise<Raw[]> {
+  const items: Raw[] = [];
+  let current = 1;
+  let pages = 1;
+  do {
+    const page = await api.get<{ result?: Raw[]; meta?: { pages?: number } }>(`${path}?current=${current}&pageSize=100`);
+    items.push(...paginationItems<Raw>(page));
+    pages = page.meta?.pages ?? 1;
+    current += 1;
+  } while (current <= pages);
+  return items;
 }
 
 export interface ToastMessage {
@@ -269,8 +285,9 @@ export function WmsProvider({ children }: { children: React.ReactNode }) {
 
     if (has('INVENTORY_VIEW')) load('inventory', '/inventory?current=1&pageSize=100');
     if (has('PRODUCT_MANAGE')) load('products', '/products?current=1&pageSize=100');
-    if (has('SUPPLIER_MANAGE')) load('suppliers', '/suppliers?current=1&pageSize=100');
-    if (has('STOCK_DOCUMENT_WRITE')) load('documentPage', '/stock-documents?current=1&pageSize=100');
+    // Người lập phiếu nhập cũng cần đọc danh sách nhà cung cấp (SRS UC-03).
+    if (has('SUPPLIER_MANAGE') || has('STOCK_DOCUMENT_WRITE')) load('suppliers', '/suppliers?current=1&pageSize=100');
+    if (has('STOCK_DOCUMENT_WRITE')) jobs.push(fetchAllPages('/stock-documents').then((items) => { slots.documentPage = items; }).catch(() => { slots.documentPage = null; }));
     if (has('STOCKTAKE_WRITE')) load('stocktakePage', '/stocktakes?current=1&pageSize=100');
     if (has('ALERT_VIEW')) load('alerts', '/low-stock-alerts?current=1&pageSize=100&includeResolved=true&archived=false');
     if (has('ACCOUNT_ADMIN')) load('accounts', '/admin/accounts?current=1&pageSize=100');
@@ -289,11 +306,11 @@ export function WmsProvider({ children }: { children: React.ReactNode }) {
     const transactions: InventoryTransaction[] = [];
     if (has('STOCK_DOCUMENT_WRITE')) {
       const grouped = await Promise.all(documents.map((doc) => api.get<Raw[]>(`/stock-documents/${doc.id}/transactions`).catch(() => [])));
-      grouped.flat().forEach((tx) => transactions.push({ id: asId(tx.id), referenceCode: '', sourceType: tx.transactionType === 'ADJUSTMENT' ? 'STOCKTAKE' : tx.transactionType, productId: asId(tx.productId), quantityBefore: tx.quantityBefore ?? 0, delta: tx.quantityChange ?? 0, quantityAfter: tx.quantityAfter ?? 0, isoDate: tx.createdAt?.slice(0, 10) ?? '', createdAt: formatTimestamp(tx.createdAt), actor: '' }));
+      grouped.flat().forEach((tx) => transactions.push({ id: asId(tx.id), referenceCode: '', sourceType: tx.transactionType === 'ADJUSTMENT' ? 'STOCKTAKE' : tx.transactionType, productId: asId(tx.productId), quantityBefore: tx.quantityBefore ?? 0, delta: tx.quantityChange ?? 0, quantityAfter: tx.quantityAfter ?? 0, isoDate: toVnIsoDate(tx.createdAt), createdAt: formatTimestamp(tx.createdAt), actor: '' }));
     }
     if (has('STOCKTAKE_WRITE')) {
       const grouped = await Promise.all(stocktakes.map((stocktake) => api.get<Raw[]>(`/stocktakes/${stocktake.id}/transactions`).catch(() => [])));
-      grouped.forEach((items, index) => items.forEach((tx) => transactions.push({ id: `stocktake-${asId(tx.id)}`, referenceCode: stocktakes[index].code, sourceType: 'STOCKTAKE', productId: asId(tx.productId), quantityBefore: tx.quantityBefore ?? 0, delta: tx.quantityChange ?? 0, quantityAfter: tx.quantityAfter ?? 0, isoDate: tx.createdAt?.slice(0, 10) ?? '', createdAt: formatTimestamp(tx.createdAt), actor: '' })));
+      grouped.forEach((items, index) => items.forEach((tx) => transactions.push({ id: `stocktake-${asId(tx.id)}`, referenceCode: stocktakes[index].code, sourceType: 'STOCKTAKE', productId: asId(tx.productId), quantityBefore: tx.quantityBefore ?? 0, delta: tx.quantityChange ?? 0, quantityAfter: tx.quantityAfter ?? 0, isoDate: toVnIsoDate(tx.createdAt), createdAt: formatTimestamp(tx.createdAt), actor: '' })));
     }
     const accounts = paginationItems<Raw>(slots.accounts as any).map(mapAccount);
     const me = accounts.find((item) => item.id === account.id) ?? account;

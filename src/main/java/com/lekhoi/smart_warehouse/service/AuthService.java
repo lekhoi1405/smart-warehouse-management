@@ -67,7 +67,7 @@ public class AuthService {
         RefreshToken stored = refreshTokenRepository.findByTokenWithAccount(token)
             .orElseThrow(() -> new BadCredentialsException("Invalid refresh token"));
 
-        if (stored.isRevoked() || stored.getExpiryDate().isBefore(Instant.now().minusSeconds(300))
+        if (stored.isRevoked() || !stored.getExpiryDate().isAfter(Instant.now())
                 || stored.getAccount().getStatus() != AccountStatusEnum.ACTIVE) {
             throw new BadCredentialsException("Expired or revoked refresh token");
         }
@@ -89,6 +89,7 @@ public class AuthService {
 
     @Transactional(readOnly = true)
     public AccountDTO.Response handleGetCurrentAccount() {
+        // UTD-11
         String username = SecurityContextHolder.getContext().getAuthentication().getName();
         AuthorityService.Snapshot snapshot = authorityService.loadActive(username);
 

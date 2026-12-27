@@ -93,6 +93,7 @@ public class SupplierService {
     public void handleDeleteSupplier(Long id) {
         Supplier supplier = supplierRepository.findById(id).orElseThrow(() -> new IdInvalidException("Supplier not found: " + id));
 
+        // UTD-06
         if (supplier.getStatus() != SupplierStatusEnum.INACTIVE) {
             supplier.setStatus(SupplierStatusEnum.INACTIVE);
         }

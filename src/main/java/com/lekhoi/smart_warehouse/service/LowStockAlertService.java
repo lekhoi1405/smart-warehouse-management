@@ -45,6 +45,7 @@ public class LowStockAlertService {
 
         List<LowStockAlert> openAlerts = alertRepository.findOpenByProductIdForUpdate(productId, LowStockAlertStatusEnum.RESOLVED);
 
+        //        UTD-03
         if (quantity < threshold) {
             if (openAlerts.isEmpty()) {
                 LowStockAlert alert = new LowStockAlert();

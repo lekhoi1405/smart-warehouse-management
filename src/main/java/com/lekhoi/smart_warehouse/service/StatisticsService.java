@@ -124,6 +124,7 @@ public class StatisticsService {
             }
 
             products.put(product.getId(), product);
+            // UTD-08
             reconstructed.put(product.getId(), 0);
             closingBalances.put(product.getId(), 0);
         }

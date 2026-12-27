@@ -116,6 +116,7 @@ public class SecurityConfiguration {
                 .requestMatchers("/admin/**").hasRole("ADMIN")
 
                 .requestMatchers("/products", "/products/**").hasAuthority("PRODUCT_MANAGE")
+                .requestMatchers(HttpMethod.GET, "/suppliers").hasAnyAuthority("SUPPLIER_MANAGE", "STOCK_DOCUMENT_WRITE")
                 .requestMatchers("/suppliers", "/suppliers/**").hasAuthority("SUPPLIER_MANAGE")
                 .requestMatchers("/stock-documents", "/stock-documents/**").hasAuthority("STOCK_DOCUMENT_WRITE")
                 .requestMatchers("/inventory", "/inventory/**").hasAuthority("INVENTORY_VIEW")

@@ -8,7 +8,6 @@ SEEDS=[
  ('S7',S+'SupplierService.java','if (supplier.getStatus() != SupplierStatusEnum.TERMINATED) {','if (supplier.getStatus() != SupplierStatusEnum.INACTIVE) {'),
  ('S8',S+'StockDocumentService.java','&& document.getStatus() != StockDocumentStatusEnum.PENDING_CHECK) {','&& document.getStatus() != StockDocumentStatusEnum.PENDING_CHECK\n                && document.getStatus() != StockDocumentStatusEnum.COMPLETED) {'),
  ('S9',S+'AccountService.java','String username = request.username().trim().toLowerCase(Locale.ROOT);','String username = request.username().trim();'),
- ('S10',S+'AuthService.java','!stored.getExpiryDate().isAfter(Instant.now())','stored.getExpiryDate().isBefore(Instant.now().minusSeconds(300))'),
  ('S11',S+'ReportService.java','csv.append("TOTAL,").append(report.totalImported())','csv.append("TOTAL,").append(report.totalExported())'),
 ]
 import sys

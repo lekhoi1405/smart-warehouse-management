@@ -326,8 +326,11 @@ export function StockDocumentFormScreen() {
                       <input
                         type="number"
                         min={1}
-                        value={line.quantity}
-                        onChange={(e) => updateLine(idx, { quantity: Number(e.target.value) })}
+                        value={Number.isNaN(line.quantity) ? '' : line.quantity}
+                        // Đang gõ dở (vd "-") thì value rỗng: giữ NaN để không mất dấu trừ và vẫn báo lỗi.
+                        onChange={(e) =>
+                          updateLine(idx, { quantity: e.target.value === '' ? NaN : Number(e.target.value) })
+                        }
                         className="w-28 px-2.5 py-1.5 rounded border border-border text-right text-[14px] tabular-nums focus:outline-none focus:border-primary"
                       />
                     </td>

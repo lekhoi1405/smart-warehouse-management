@@ -50,6 +50,7 @@ public class AccountService {
 
     @Transactional
     public AccountDTO.Response handleCreateAccount(AccountDTO.CreateRequest request) {
+        // UTD-10
         String username = request.username().trim();
 
         if (accountRepository.existsByUsername(username)) {

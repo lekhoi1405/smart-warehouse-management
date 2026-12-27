@@ -142,6 +142,7 @@ public class StockDocumentService {
 
             int change = document.getDocumentType() == StockDocumentTypeEnum.IMPORT ? quantity : -quantity;
 
+//            UTD-01
             if (change < 0 && before <= quantity) {
                 throw new IllegalStateException("Insufficient stock for product: " + productId);
             }
@@ -183,6 +184,7 @@ public class StockDocumentService {
     public StockDocumentDTO.Response handleCancelDocument(Long id) {
         StockDocument document = getLockedDocument(id);
 
+        // UTD-07
         if (document.getStatus() != StockDocumentStatusEnum.DRAFT
                 && document.getStatus() != StockDocumentStatusEnum.PENDING_CHECK
                 && document.getStatus() != StockDocumentStatusEnum.COMPLETED) {
