@@ -1,0 +1,82 @@
+Picked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts -Djavax.net.ssl.trustStoreType=JKS -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=41461 -Dhttp.nonProxyHosts=localhost|127.0.0.1|::1|127.*|0.*|::|169.254.*|api.anthropic.com|api-staging.anthropic.com|api-pr-preview.anthropic.com|mcp-proxy.anthropic.com|mcp-proxy-staging.anthropic.com|registry.npmjs.org|jsr.io|npm.jsr.io|pypi.org|files.pythonhosted.org|index.crates.io|proxy.golang.org|host.docker.internal|10.*|172.16.*|172.17.*|172.18.*|172.19.*|172.20.*|172.21.*|172.22.*|172.23.*|172.24.*|172.25.*|172.26.*|172.27.*|172.28.*|172.29.*|172.30.*|172.31.*|192.168.*|100.64.0.0/10|*.svc.cluster.local|*.svc.cluster.local -Djdk.http.auth.tunneling.disabledSchemes= -Djdk.http.auth.proxying.disabledSchemes=
+Picked up _JAVA_OPTIONS: -XX:+UnlockDiagnosticVMOptions -XX:DisableIntrinsic=_base64_encodeBlock,_base64_decodeBlock
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :compileJava
+> Task :processResources
+> Task :classes
+> Task :compileTestJava
+> Task :processTestResources NO-SOURCE
+> Task :testClasses
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+
+> Task :test
+Picked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts -Djavax.net.ssl.trustStoreType=JKS -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=41461 -Dhttp.nonProxyHosts=localhost|127.0.0.1|::1|127.*|0.*|::|169.254.*|api.anthropic.com|api-staging.anthropic.com|api-pr-preview.anthropic.com|mcp-proxy.anthropic.com|mcp-proxy-staging.anthropic.com|registry.npmjs.org|jsr.io|npm.jsr.io|pypi.org|files.pythonhosted.org|index.crates.io|proxy.golang.org|host.docker.internal|10.*|172.16.*|172.17.*|172.18.*|172.19.*|172.20.*|172.21.*|172.22.*|172.23.*|172.24.*|172.25.*|172.26.*|172.27.*|172.28.*|172.29.*|172.30.*|172.31.*|192.168.*|100.64.0.0/10|*.svc.cluster.local|*.svc.cluster.local -Djdk.http.auth.tunneling.disabledSchemes= -Djdk.http.auth.proxying.disabledSchemes=
+Picked up _JAVA_OPTIONS: -XX:+UnlockDiagnosticVMOptions -XX:DisableIntrinsic=_base64_encodeBlock,_base64_decodeBlock
+
+AccountService – Function43–51 > Function43 · UTCID01 – Tạo tài khoản hợp lệ FAILED
+    org.opentest4j.AssertionFailedError at AccountServiceTest.java:119
+
+AccountService – Function43–51 > Function43 · UTCID02, UTCID06 – Username có khoảng trắng/hoa thường / Họ tên có khoảng trắng đầu/cuối FAILED
+    org.opentest4j.AssertionFailedError at AccountServiceTest.java:156
+
+AuthService – Function52–55 > Function55 · UTCID02 – Không có authentication FAILED
+    org.opentest4j.AssertionFailedError at AuthServiceTest.java:288
+        Caused by: java.lang.NullPointerException at AuthServiceTest.java:288
+
+AuthService – Function52–55 > Function53 · UTCID04 – Token hết hạn FAILED
+    org.opentest4j.AssertionFailedError at AuthServiceTest.java:219
+        Caused by: java.lang.NullPointerException at AuthServiceTest.java:219
+
+LowStockAlertService – Function03, Function32–39 > Function03 · Đồng bộ cảnh báo theo sản phẩm > Function03 · UTCID02 – Tồn bằng đúng ngưỡng FAILED
+    org.mockito.exceptions.verification.WantedButNotInvoked at LowStockAlertServiceTest.java:89
+
+ProductService – Function05–09 > Function05–09 · Bộ test bổ sung (Lab 4) > Function07 · UTCID02 – Keyword null, category trống, status null FAILED
+    org.mockito.exceptions.misusing.PotentialStubbingProblem at ProductServiceTest.java:277
+
+ProductService – Function05–09 > Function05–09 · Bộ test bổ sung (Lab 4) > Function05 · UTCID03 – Mã sản phẩm có khoảng trắng hai đầu FAILED
+    org.mockito.exceptions.misusing.PotentialStubbingProblem at ProductServiceTest.java:199
+
+ProductService – Function05–09 > Function05–09 · Bộ test gốc (Lab 3) > Function07 · UTCID01 – Lọc theo keyword/category và status ACTIVE FAILED
+    org.mockito.exceptions.misusing.PotentialStubbingProblem at ProductServiceTest.java:106
+
+ReportService – Function41–42 > Function41 · UTCID01 – Xuất CSV hợp lệ FAILED
+    org.opentest4j.AssertionFailedError at ReportServiceTest.java:134
+
+StatisticsService – Function04, Function40 > Function40 · Tồn kho cuối kỳ > Function40 · UTCID01 – Tồn cuối tháng có nhập và xuất FAILED
+    java.lang.IllegalStateException at StatisticsServiceTest.java:284
+
+StockDocumentService – Function01, Function18–25 > Function21–25 · Trả nháp, hủy, truy vấn phiếu > Function22 · UTCID03 – Hủy phiếu COMPLETED/RECORDED FAILED
+    org.opentest4j.AssertionFailedError at StockDocumentServiceTest.java:638
+
+StockDocumentService – Function01, Function18–25 > Function01, Function18–20 · Xác nhận, tạo, sửa nháp, gửi phiếu > Function01 · UTCID03 – Xuất đúng bằng tồn FAILED
+    java.lang.IllegalStateException at StockDocumentServiceTest.java:218
+
+StocktakeService – Function02, Function26–31 > Function02 · Xác nhận kiểm kê > Function02 · UTCID11 – Nhiều chi tiết; lệch và không lệch FAILED
+    java.lang.IllegalStateException at StocktakeServiceTest.java:247
+
+StocktakeService – Function02, Function26–31 > Function02 · Xác nhận kiểm kê > Function02 · UTCID02 – Kiểm kê thực tế nhỏ hơn hệ thống FAILED
+    java.lang.IllegalStateException at StocktakeServiceTest.java:133
+
+StocktakeService – Function02, Function26–31 > Function02 · Xác nhận kiểm kê > Function02 · UTCID01 – Kiểm kê thực tế lớn hơn hệ thống FAILED
+    java.lang.IllegalStateException at StocktakeServiceTest.java:114
+
+SupplierService – Function10–14 > Function10–14 · Bộ test gốc (Lab 3) > Function14 · UTCID02 – Nhà cung cấp TERMINATED FAILED
+    org.opentest4j.AssertionFailedError at SupplierServiceTest.java:185
+
+292 tests completed, 16 failed
+
+> Task :test FAILED
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':test'.
+> There were failing tests. See the report at: file:///home/claude/be2/build/reports/tests/test/index.html
+
+* Try:
+> Run with --scan to get full insights.
+
+BUILD FAILED in 19s
+4 actionable tasks: 4 executed
+EXIT 1

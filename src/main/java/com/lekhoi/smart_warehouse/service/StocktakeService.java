@@ -181,7 +181,7 @@ public class StocktakeService {
 
             int before = inventory.getQuantityOnHand();
             int actual = detail.getQuantityActual();
-            int difference = Math.subtractExact(actual, before);
+            int difference = Math.subtractExact(before, actual);
 
             if (difference != detail.getQuantityDifference()) {
                 throw new IllegalStateException("Stocktake difference is inconsistent: " + productId);

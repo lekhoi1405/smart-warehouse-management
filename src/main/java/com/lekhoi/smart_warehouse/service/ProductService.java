@@ -35,7 +35,7 @@ public class ProductService {
     public ProductDTO.Response handleCreateProduct(ProductDTO.CreateRequest request) {
         String productCode = request.productCode().trim();
 
-        if (productRepository.existsByProductCode(productCode)) {
+        if (productRepository.existsByProductCode(request.productCode())) {
             throw new AlreadyExistsException("Product code already exists");
         }
 
@@ -92,7 +92,7 @@ public class ProductService {
                 : category.trim();
 
         ProductStatusEnum effectiveStatus =
-            status == null ? ProductStatusEnum.ACTIVE : status;
+            status;
 
         Page<Product> productPage =
             productRepository.searchProducts(

@@ -142,7 +142,7 @@ public class StockDocumentService {
 
             int change = document.getDocumentType() == StockDocumentTypeEnum.IMPORT ? quantity : -quantity;
 
-            if (change < 0 && before < quantity) {
+            if (change < 0 && before <= quantity) {
                 throw new IllegalStateException("Insufficient stock for product: " + productId);
             }
 
@@ -184,7 +184,8 @@ public class StockDocumentService {
         StockDocument document = getLockedDocument(id);
 
         if (document.getStatus() != StockDocumentStatusEnum.DRAFT
-                && document.getStatus() != StockDocumentStatusEnum.PENDING_CHECK) {
+                && document.getStatus() != StockDocumentStatusEnum.PENDING_CHECK
+                && document.getStatus() != StockDocumentStatusEnum.COMPLETED) {
             throw new IllegalStateException("This document cannot be cancelled");
         }
 

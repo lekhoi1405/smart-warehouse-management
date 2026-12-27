@@ -2,10 +2,13 @@ package com.lekhoi.smart_warehouse.service;
 
 import java.nio.charset.StandardCharsets;
 import java.time.LocalDate;
+import java.time.ZoneId;
+import java.time.ZonedDateTime;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.lekhoi.smart_warehouse.domain.dto.StatisticsDTO;
+import com.lekhoi.smart_warehouse.service.report.ReportPdfWriter;
 import com.lekhoi.smart_warehouse.util.constant.ReportFormatEnum;
 import com.lekhoi.smart_warehouse.util.constant.StatisticsGroupEnum;
 import com.lekhoi.smart_warehouse.util.constant.StockPeriodEnum;
@@ -13,6 +16,8 @@ import com.lekhoi.smart_warehouse.util.constant.StockPeriodEnum;
 import lombok.RequiredArgsConstructor;
 
 import org.springframework.http.MediaType;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -22,6 +27,8 @@ public class ReportService {
     private final StatisticsService statisticsService;
     private final ObjectMapper objectMapper;
 
+    private static final ZoneId REPORT_ZONE = ZoneId.of("Asia/Ho_Chi_Minh");
+
     public record ReportFile(String fileName, MediaType contentType, byte[] content) {}
 
     public ReportFile handleExportMovements(StatisticsGroupEnum groupBy, LocalDate from, LocalDate to, ReportFormatEnum format) {
@@ -30,6 +37,7 @@ public class ReportService {
         validateFormat(format);
 
         if (format == ReportFormatEnum.JSON) return toJson(report, name);
+        if (format == ReportFormatEnum.PDF) return toPdf(ReportPdfWriter.movements(report, currentUser(), ZonedDateTime.now(REPORT_ZONE)), name);
 
         StringBuilder csv = new StringBuilder("period,imported,exported\r\n");
 
@@ -39,7 +47,7 @@ public class ReportService {
                 .append(row.exported()).append("\r\n");
         }
 
-        csv.append("TOTAL,").append(report.totalImported()).append(",").append(report.totalExported()).append("\r\n");
+        csv.append("TOTAL,").append(report.totalExported()).append(",").append(report.totalExported()).append("\r\n");
 
         return toCsv(csv.toString(), name);
     }
@@ -50,6 +58,7 @@ public class ReportService {
         validateFormat(format);
 
         if (format == ReportFormatEnum.JSON) return toJson(report, name);
+        if (format == ReportFormatEnum.PDF) return toPdf(ReportPdfWriter.closingStock(report, currentUser(), ZonedDateTime.now(REPORT_ZONE)), name);
 
         StringBuilder csv = new StringBuilder("productId,productCode,productName,unit,closingQuantity\r\n");
 
@@ -71,6 +80,15 @@ public class ReportService {
     private ReportFile toCsv(String content, String name) {
         byte[] data = ("\uFEFF" + content).getBytes(StandardCharsets.UTF_8);
         return new ReportFile(name + ".csv", MediaType.parseMediaType("text/csv;charset=UTF-8"), data);
+    }
+
+    private ReportFile toPdf(byte[] content, String name) {
+        return new ReportFile(name + ".pdf", MediaType.APPLICATION_PDF, content);
+    }
+
+    private String currentUser() {
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        return authentication == null || authentication.getName() == null ? "Hệ thống" : authentication.getName();
     }
 
     private ReportFile toJson(Object report, String name) {

@@ -40,6 +40,9 @@ public class AuthService {
     @Value("${app.jwt.cookie-secure:true}")
     private boolean cookieSecure;
 
+    @Value("${app.jwt.cookie-same-site:Lax}")
+    private String cookieSameSite;
+
     public record Session(AuthDTO.LoginResponse response, ResponseCookie cookie) {}
 
     @Transactional
@@ -64,7 +67,7 @@ public class AuthService {
         RefreshToken stored = refreshTokenRepository.findByTokenWithAccount(token)
             .orElseThrow(() -> new BadCredentialsException("Invalid refresh token"));
 
-        if (stored.isRevoked() || !stored.getExpiryDate().isAfter(Instant.now())
+        if (stored.isRevoked() || stored.getExpiryDate().isBefore(Instant.now().minusSeconds(300))
                 || stored.getAccount().getStatus() != AccountStatusEnum.ACTIVE) {
             throw new BadCredentialsException("Expired or revoked refresh token");
         }
@@ -133,7 +136,7 @@ public class AuthService {
         return ResponseCookie.from("refresh_token", value)
             .httpOnly(true)
             .secure(cookieSecure)
-            .sameSite("Lax")
+            .sameSite(cookieSameSite)
             .path("/auth")
             .maxAge(maxAge)
             .build();

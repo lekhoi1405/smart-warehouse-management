@@ -50,7 +50,7 @@ public class AccountService {
 
     @Transactional
     public AccountDTO.Response handleCreateAccount(AccountDTO.CreateRequest request) {
-        String username = request.username().trim().toLowerCase(Locale.ROOT);
+        String username = request.username().trim();
 
         if (accountRepository.existsByUsername(username)) {
             throw new AlreadyExistsException("Username already exists");

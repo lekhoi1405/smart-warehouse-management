@@ -34,6 +34,7 @@ dependencies {
     testAnnotationProcessor("org.projectlombok:lombok")
 
     implementation("org.mapstruct:mapstruct:1.5.5.Final")
+    implementation("com.github.librepdf:openpdf:2.0.3")
     annotationProcessor("org.mapstruct:mapstruct-processor:1.5.5.Final")
     annotationProcessor("org.projectlombok:lombok-mapstruct-binding:0.2.0")
 
